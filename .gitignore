@@ -1,48 +1,189 @@
-# Wordpress - ignore core, configuration, examples, uploads and logs.
-# https://github.com/github/gitignore/blob/main/WordPress.gitignore
 
-# Core
-#
-# Note: if you want to stage/commit WP core files
-# you can delete this whole section/until Configuration.
-/wp-admin/
-/wp-content/index.php
-/wp-content/languages
-/wp-content/plugins/index.php
-/wp-content/themes/index.php
-/wp-includes/
-/index.php
-/license.txt
-/readme.html
-/wp-*.php
-/xmlrpc.php
 
-# Configuration
-wp-config.php
 
-# Example themes
-/wp-content/themes/twenty*/
+# ignore everything in the root except the  files and folders specified below
+/*
 
-# Example plugin
-/wp-content/plugins/hello.php
+# ignore all files starting with . or ~
+.*
+~*
 
-# Uploads
-/wp-content/uploads/
+# ignore node dependency directories
+node_modules/
+dist/
 
-# Log files
+# ignore OS generated files
+ehthumbs.db
+Thumbs.db
+.Trashes
+
+# ignore Editor files
+*.sublime-project
+*.sublime-workspace
+*.komodoproject
+
+# ignore log files and databases
+*.log
+*.sql
+*.sqlite
+
+# ignore compiled files
+*.com
+*.class
+*.dll
+*.exe
+*.o
+*.so
+
+# ignore packaged files
+*.7z
+*.dmg
+*.gz
+*.iso
+*.jar
+*.rar
+*.tar
+*.zip
+
+# ignore files that a local computer might use for its own convenience
+.DS_Store
+*.swp
+*.pyc
+
+
+
+# local build tools
+.vagrant
+.idea
+*.sassc
+*.scssc
+*.codekit
+*.sh
+*.orig
+
+# Ignore potentially dangerous files (dependabot alerts)
+yarn.lock
+package-lock.json
+
+
+# Ignore builder files and folders
+/node_modules
+/vendor
+/public
+/.env
+/.budfiles
+/npm-debug.log
+/yarn-error.log
+/yarn.lock
+/package-lock.json
+/composer.lock
+#/theme.json
+
+
+# -------------------------
+# SSL
+# -------------------------
+
+# Ignore SSL certificates
+/certs
+/certs/*
+*.pem
+
+
+# -------------------------
+# Logs
+# -------------------------
+
+# Ignore logs
+/logs
+/logs/*
 *.log
 
-# htaccess
-/.htaccess
+# -------------------------
+# Wordpress
+# -------------------------
 
-# All plugins
-#
-# Note: If you wish to whitelist plugins,
-# uncomment the next line
-#/wp-content/plugins
+# Track the "wp-data" directory and the outher no-wordpress folders.
+!wp-data/
 
-# All themes
-#
-# Note: If you wish to whitelist themes,
-# uncomment the next line
-#/wp-content/themes
+# ignore everything in the "wp-data" directory, except "wp-content"
+wp-data/*
+!wp-data/wp-content/
+
+
+# ignore everything in the "wp-content" directory, except:
+# mu-plugins, plugins, and themes directories
+wp-data/wp-content/*
+!wp-data/wp-content/mu-plugins/
+!wp-data/wp-content/plugins/
+!wp-data/wp-content/themes/
+
+# ignore all mu-plugins, plugins, and themes
+# unless explicitly whitelisted at the end of this file
+wp-data/wp-content/mu-plugins/*
+wp-data/wp-content/plugins/*
+wp-data/wp-content/themes/*
+
+
+
+# -------------------------
+# BEGIN Whitelisted Files
+# -------------------------
+
+# track these files, if they exist
+!.gitignore
+!.editorconfig
+!.phpcs.xml.dist
+!README.md
+!CHANGELOG.md
+!DOCKER.md
+!SERVER.md
+!composer.json
+!theme.json
+# Migration file
+!*.sql.gz
+
+# track example files, if they exist
+!*.example
+
+# track favicon files, if they exist
+!android-chrome-*.png
+!apple-touch-icon*.png
+!browserconfig.xml
+!favicon*.png
+!favicon*.ico
+!manifest.json
+!mstile-*.png
+!safari-pinned-tab.svg
+!site.webmanifest
+
+# Docker
+#!docker-compose.yml
+#!Caddyfile
+
+
+# Wordpress: track these mu-plugins, plugins, and themes
+
+
+# WPML Plugin: These files were updated to prevent fatal errors caused by incompatibilities between the WPML plugin and SAGE
+#!wp-content/plugins/wpml-string-translation/
+
+
+# Theme
+!wp-data/wp-content/themes/sadoje/
+
+# Ignore dist folder of theme
+wp-data/wp-content/themes/sadoje/dist
+# Ignore development Files
+wp-data/wp-content/themes/sadoje/node_modules
+wp-data/wp-content/themes/sadoje/vendor
+wp-data/wp-content/themes/sadoje/public
+wp-data/wp-content/themes/sadoje/.env
+wp-data/wp-content/themes/sadoje/.budfiles
+wp-data/wp-content/themes/sadoje/npm-debug.log
+wp-data/wp-content/themes/sadoje/yarn-error.log
+wp-data/wp-content/themes/sadoje/yarn.lock
+wp-data/wp-content/themes/sadoje/package-lock.json
+wp-data/wp-content/themes/sadoje/composer.lock
+#wp-data/wp-content/themes/sadoje/theme.json
+
