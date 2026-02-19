@@ -1,0 +1,109 @@
+<?php
+/**
+ * Basic setup for Sadoje template
+ *
+ * Adds the needed template hooks.
+ * php version 7.4.1
+ *
+ * @package    Agni Framework
+ * @subpackage Sadoje
+ * @author     Pablo Rica <pablo@codigo.co.uk>
+ * @license    MIT
+ * @version    GIT: @1.0.0@
+ * @link       link
+ * @since      Sadoje 1.0
+ */
+// Exit if accessed directly.
+defined( 'ABSPATH' ) || exit;
+
+
+function sdjthm_child_enqueue_scripts() {
+  // Adding parent styles
+  wp_enqueue_style(
+      'agni-parent-style',
+      get_template_directory_uri() . '/style.css',
+      array(),
+      wp_get_theme()->get('Version'),
+  );
+
+  // Adding rtl support
+  if( is_rtl() ){
+    wp_enqueue_style(
+          'agni-parent-rtl-style',
+          get_template_directory_uri() . '/rtl.css' ,
+          array(),
+          wp_get_theme()->get('Version'),
+      );
+  }
+
+  // Adding child stylesheet
+  wp_enqueue_style(
+      'sadoje-style',
+      get_stylesheet_directory_uri() . '/style.css',
+      array(),
+      wp_get_theme()->get('Version'),
+  );
+
+  wp_enqueue_style(
+      'sadoje-style-general',
+      get_stylesheet_directory_uri() . '/assets/css/style.css',
+      array(),
+      wp_get_theme()->get('Version'),
+  );
+
+
+    //https://developer.woocommerce.com/docs/theming/theme-development/conditional-tags
+      /*
+    if (is_front_page()) {
+        wp_enqueue_style(
+            'sadoje-home-style',
+            get_stylesheet_directory_uri() . '/assets/css/home.css',
+            array(),
+            wp_get_theme()->get('Version'),
+        );
+    }
+    if (is_tax('product_cat')) {
+        wp_enqueue_style(
+            'sadoje-product-category-style',
+            get_stylesheet_directory_uri() . '/assets/css/product_category.css',
+            array(),
+            wp_get_theme()->get('Version'),
+        );
+    }
+    
+    if (is_product()) {
+        wp_enqueue_style(
+            'sadoje-product-style',
+            get_stylesheet_directory_uri() . '/assets/css/product.css',
+            array(),
+            wp_get_theme()->get('Version'),
+        );
+    }
+    if(is_cart() || is_checkout()) {
+      wp_enqueue_style(
+        'sadoje-cart-style',
+        get_stylesheet_directory_uri() . '/assets/css/cart.css',
+        array(),
+        wp_get_theme()->get('Version'),
+      );
+    }
+      */
+    
+
+
+}
+add_action( 'wp_enqueue_scripts', 'sdjthm_child_enqueue_scripts', 9 );
+
+// Add custom editor styles
+function sdjthm_gutenberg_editor_styles() {;
+
+    wp_enqueue_style(
+      'sadoje-editor-style',
+      get_stylesheet_directory_uri() . '/assets/css/editor-style.css',
+      array(),
+      wp_get_theme()->get('Version'),
+      'all'
+    );
+}
+add_action( 'enqueue_block_editor_assets', 'sdjthm_gutenberg_editor_styles' );
+

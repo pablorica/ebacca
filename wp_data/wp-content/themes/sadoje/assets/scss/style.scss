@@ -1,0 +1,124 @@
+/*  General Style */
+
+
+// Replace template colour yellow (#FCDFB0) to tourquese (#89c2ca)
+:root {
+  --color-sdj-primary: #89c2ca;
+  --color-sdj-primary-hover: #89c2ca;
+  --color-sdj-primary-active: #89c2ca;
+  --color-sdj-primary-focus: #89c2ca;
+}
+.site-header-main, 
+.site-footer-main, 
+.site-footer-widgets,
+.category-dropdown-menu__user-info {
+  background-color: var(--color-sdj-primary);
+}
+
+.site-header-container {
+  .site-header-desktop .site-header-additional,
+  .site-header-laptop .site-header-additional {
+    background-color: var(--color-sdj-primary);
+  }
+  .site-header-mobile {
+     .site-header-top,
+     .site-header-additional {
+        background-color: var(--color-sdj-primary);
+     }
+  }
+  .site-header-tab {
+    .site-header-tab-container {
+      .site-header-top,
+      .site-header-additional {
+        background-color: var(--color-sdj-primary);
+      }
+    }
+  }
+}
+.agni-ajax-search-form {
+  border-color: var(--color-sdj-primary);
+}
+
+/*  Tailwind Styles */
+
+.w-full {
+  width: 100% !important;
+}
+
+.max-w-full {
+  max-width: 100% !important;
+}
+
+@media (min-width: 782px) {
+  .w-25 {
+    width: 25% !important;
+  }
+  .w-50 {
+    width: 50% !important;
+  }
+  .w-75 {
+    width: 75% !important;
+  }
+
+  .max-w-25 {
+    max-width: 25% !important;
+  }
+  .max-w-50 {
+    max-width: 50% !important;
+  }
+  .max-w-75 {
+    max-width: 75% !important;
+  }
+}
+
+
+
+.min-h-0 {
+  min-height: 0 !important;
+}
+.h-full {
+  height: 100% !important;
+}
+
+.mt-0 {
+  margin-top: 0 !important;
+}
+.mb-0 {
+  margin-bottom: 0 !important;
+}
+.mx-auto {
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+.my-auto {
+  margin-top: auto !important;
+  margin-bottom: auto !important;
+}
+
+.p-0 {
+  padding: 0 !important;
+}
+.pt-4 {
+  padding-top: 1rem !important;
+}
+.pb-4 {
+  padding-bottom: 1rem !important;
+}
+.px-4 {
+  padding-left: 1rem !important;
+  padding-right: 1rem !important;
+}
+.px-8 {
+  padding-left: 2rem !important;
+  padding-right: 2rem !important;
+}
+
+
+.gap-0 {
+  gap: 0 !important;
+}
+
+.uppercase {
+  text-transform: uppercase !important;
+}
+

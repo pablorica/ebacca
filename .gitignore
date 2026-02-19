@@ -1,6 +1,4 @@
 
-
-
 # ignore everything in the root except the  files and folders specified below
 /*
 
@@ -103,26 +101,26 @@ package-lock.json
 # Wordpress
 # -------------------------
 
-# Track the "wp-data" directory and the outher no-wordpress folders.
-!wp-data/
+# Track the "wp_data" directory and the outher no-wordpress folders.
+!wp_data
 
-# ignore everything in the "wp-data" directory, except "wp-content"
-wp-data/*
-!wp-data/wp-content/
+# ignore everything in the "wp_data" directory, except "wp-content"
+wp_data/*
+!wp_data/wp-content/
 
 
 # ignore everything in the "wp-content" directory, except:
 # mu-plugins, plugins, and themes directories
-wp-data/wp-content/*
-!wp-data/wp-content/mu-plugins/
-!wp-data/wp-content/plugins/
-!wp-data/wp-content/themes/
+wp_data/wp-content/*
+!wp_data/wp-content/mu-plugins/
+!wp_data/wp-content/plugins/
+!wp_data/wp-content/themes/
 
 # ignore all mu-plugins, plugins, and themes
 # unless explicitly whitelisted at the end of this file
-wp-data/wp-content/mu-plugins/*
-wp-data/wp-content/plugins/*
-wp-data/wp-content/themes/*
+wp_data/wp-content/mu-plugins/*
+wp_data/wp-content/plugins/*
+wp_data/wp-content/themes/*
 
 
 
@@ -170,20 +168,22 @@ wp-data/wp-content/themes/*
 
 
 # Theme
-!wp-data/wp-content/themes/sadoje/
+!wp_data/wp-content/themes/sadoje/
 
 # Ignore dist folder of theme
-wp-data/wp-content/themes/sadoje/dist
+wp_data/wp-content/themes/sadoje/dist
 # Ignore development Files
-wp-data/wp-content/themes/sadoje/node_modules
-wp-data/wp-content/themes/sadoje/vendor
-wp-data/wp-content/themes/sadoje/public
-wp-data/wp-content/themes/sadoje/.env
-wp-data/wp-content/themes/sadoje/.budfiles
-wp-data/wp-content/themes/sadoje/npm-debug.log
-wp-data/wp-content/themes/sadoje/yarn-error.log
-wp-data/wp-content/themes/sadoje/yarn.lock
-wp-data/wp-content/themes/sadoje/package-lock.json
-wp-data/wp-content/themes/sadoje/composer.lock
-#wp-data/wp-content/themes/sadoje/theme.json
+wp_data/wp-content/themes/sadoje/node_modules
+wp_data/wp-content/themes/sadoje/vendor
+wp_data/wp-content/themes/sadoje/public
+wp_data/wp-content/themes/sadoje/.env
+wp_data/wp-content/themes/sadoje/.budfiles
+wp_data/wp-content/themes/sadoje/npm-debug.log
+wp_data/wp-content/themes/sadoje/yarn-error.log
+wp_data/wp-content/themes/sadoje/yarn.lock
+wp_data/wp-content/themes/sadoje/package-lock.json
+wp_data/wp-content/themes/sadoje/composer.lock
+wp_data/wp-content/themes/sadoje/assets/css/style.css
+wp_data/wp-content/themes/sadoje/assets/css/*.map
+#wp_data/wp-content/themes/sadoje/theme.json
 

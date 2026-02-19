@@ -1,0 +1,19 @@
+{
+  "name": "sadoje",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "sass:watch": "sass --watch assets/scss/style.scss:assets/css/style.css --source-map --style=expanded",
+    "sass:build": "sass assets/scss/style.scss assets/css/style.css --source-map --style=compressed",
+    "build": "npm run sass:build",
+    "watch": "npm run sass:watch"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "sass": "^1.97.3"
+  }
+}
