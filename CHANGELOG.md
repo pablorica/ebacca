@@ -17,6 +17,13 @@ npm run build
 ## OR npm run watch
 
 
+## [0.0.4] - 2023-10-21
+
+### Added
+
+- Footer
+
+
 ## [0.0.3] - 2023-10-21
 
 ### Updated

@@ -1,7 +1,7 @@
 # Codigo Wordpress Site for eBacca
 Infrastructure as code (Docker & Wordpress) project for eBacca
 
-[![version](https://img.shields.io/badge/version-0.0.3-red.svg)](https://semver.org)
+[![version](https://img.shields.io/badge/version-0.0.4-red.svg)](https://semver.org)
 
 
 

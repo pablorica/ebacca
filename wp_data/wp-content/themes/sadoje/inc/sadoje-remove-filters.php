@@ -98,3 +98,53 @@ add_action('init', function () {
 
 }, 0); // Ensure this runs early enough to remove the action
 */
+
+
+/**
+ * Override Agni Builder Gutenberg palette (editor only).
+ */
+add_action( 'enqueue_block_editor_assets', function () {
+
+  //Check if the script we want to modify is enqueued. This enqueued script is defined in plugins/agni-builder/gutenberg-blocks/class-blocks.php
+  if ( ! wp_script_is( 'agni-builder-blocks-editor-script', 'enqueued' ) ) {
+      return;
+  }
+
+  // The script is enqueued, so we can grab the already-localized data (WP stores it under the hood).
+  // This is the data that the Agni plugin has localized for the editor, and it includes the palette we want to modify. 
+  // If we read the plugin code, we can see that the data is stored in a var called `agni_builder_blocks` and it has a property `global_color_palette` which is an array of color objects. We want to modify the color of the "Accent" item in that palette.
+  $data = wp_scripts()->get_data( 'agni-builder-blocks-editor-script', 'data' );
+  if ( empty( $data ) ) {
+      return;
+  }
+
+  //error_log('Original localized data: ' . print_r($data, true));
+
+  // The data exists and the colur we want to modify  it's stored in `agni_builder_blocks.global_color_palette` with name "Accent" and color '#FCDFB0'. 
+  // This JS snippet modifies that palette after the original script runs. This way we can override the color without needing to change the plugin code or remove filters.
+  // We’ll append a small JS assignment AFTER the existing localized var.
+  $js = <<<JS
+(function () {
+if (!window.agni_builder_blocks) return;
+if (!Array.isArray(window.agni_builder_blocks.global_color_palette)) return;
+
+//console.log('Original palette:', window.agni_builder_blocks.global_color_palette);
+window.agni_builder_blocks.global_color_palette =
+  window.agni_builder_blocks.global_color_palette.map(function (item) {
+    if (item && item.name === 'Accent') {
+      item.color = '#89c2ca';
+    }
+    return item;
+  });
+})();
+JS;
+
+  // Attach our assignment after the script (this is key).
+  wp_add_inline_script( 'agni-builder-blocks-editor-script', $js, 'after' );
+  //When you attach the inline JS to your own handle, WordPress can print it elsewhere in the page, even if it’s “enqueued”, so the plugin may have already read/locked-in the palette by the time your override runs. 
+  // By attaching it directly to agni-builder-blocks-editor-script with 'after', you guarantee:
+  //   it prints immediately after the plugin’s script tag
+  //   it runs at the right moment in the editor bootstrap
+
+}, 1000 );
+
