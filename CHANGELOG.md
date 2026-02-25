@@ -16,6 +16,12 @@ cd ~/Dockers/ebacca/wp-content/themes/sadoje
 npm run build            
 ## OR npm run watch
 
+## [0.0.5] - 2026-02-25
+
+### Updated
+
+ - [Traducción del ingles](https://app.asana.com/1/355454733208534/project/1208748862540169/task/1213442183474762) Se usa el plugin [Loco Translate](https://es.wordpress.org/plugins/loco-translate/) para traducir el tema al español. 
+    - Se ha traducido el 2% del tema al español.
 
 ## [0.0.4] - 2023-10-21
 
