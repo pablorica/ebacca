@@ -51,6 +51,24 @@ function sdjthm_child_enqueue_scripts() {
       wp_get_theme()->get('Version'),
   );
 
+  // JS + CSS for video modal (only on the homepage)
+  if (is_front_page()) {
+    wp_enqueue_style(
+      'sd-video-modal',
+      get_stylesheet_directory_uri() . '/assets/css/sd-video-modal.css',
+      array(),
+      '1.0'
+    );
+  
+    wp_enqueue_script(
+      'sd-video-modal',
+      get_stylesheet_directory_uri() . '/assets/js/sd-video-modal.js',
+      array(),
+      '1.0',
+      true
+    );
+  }
+
 
     //https://developer.woocommerce.com/docs/theming/theme-development/conditional-tags
       /*
@@ -107,3 +125,17 @@ function sdjthm_gutenberg_editor_styles() {;
 }
 add_action( 'enqueue_block_editor_assets', 'sdjthm_gutenberg_editor_styles' );
 
+
+// Add video modal to the footer (only on the homepage)
+add_action('wp_footer', function () {
+  if ( ! is_front_page() ) return;
+  ?>
+  <div id="sd-video-modal" class="sd-video-modal" aria-hidden="true">
+    <div class="sd-video-modal__backdrop" data-sd-close></div>
+    <div class="sd-video-modal__dialog" role="dialog" aria-modal="true" aria-label="Video">
+      <button class="sd-video-modal__close" type="button" data-sd-close aria-label="Close">×</button>
+      <div class="sd-video-modal__content"></div>
+    </div>
+  </div>
+  <?php
+});

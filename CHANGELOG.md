@@ -16,6 +16,15 @@ cd ~/Dockers/ebacca/wp-content/themes/sadoje
 npm run build            
 ## OR npm run watch
 
+
+---
+
+## [0.0.6] - 2026-02-26 
+
+### Updated
+
+ - [Carrusel de vídeos](https://app.asana.com/1/355454733208534/project/1208748862540169/task/1213442183474768)
+
 ## [0.0.5] - 2026-02-25
 
 ### Updated
