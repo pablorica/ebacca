@@ -47,5 +47,5 @@ html.sd-modal-open { overflow:hidden; }
 }
 
 .agni-slide__bg-video .mb_YTPBar {
-  display: none;
+  display: none !important;
 }
