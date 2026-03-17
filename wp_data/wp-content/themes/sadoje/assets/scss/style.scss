@@ -1,14 +1,24 @@
 /*  General Style */
 
+/* Agni brerakpoints
+  --agni-breakpoint-mobile: 667px;
+  --agni-breakpoint-tablet: 1024px;
+  --agni-breakpoint-desktop: 1440px;
 
-// Replace template colour yellow (#FCDFB0) to tourquese (#89c2ca)
+  Custom colours
+  blue: #8dc5d7 ( rgb(141,197,220) );
+  fucsia: #c20e7b (rgb(194,14,123) );
+
+*/
+
+// Replace template colour yellow (#FCDFB0) to blue (#8dc5d7 - rgb(141,197,220) )
 :root {
-  --cartify_color_text_accent: #89c2ca;
+  --cartify_color_text_accent: #8dc5d7;
 
-  --color-sdj-primary: #89c2ca;
-  --color-sdj-primary-hover: #89c2ca;
-  --color-sdj-primary-active: #89c2ca;
-  --color-sdj-primary-focus: #89c2ca;
+  --color-sdj-primary: #8dc5d7;
+  --color-sdj-primary-hover: #8dc5d7;
+  --color-sdj-primary-active: #8dc5d7;
+  --color-sdj-primary-focus: #8dc5d7;
 }
 .site-header-main, 
 .site-footer-main, 
@@ -39,6 +49,35 @@
 }
 .agni-ajax-search-form {
   border-color: var(--color-sdj-primary);
+}
+
+
+/*  WooCommerce */
+
+.products .single_add_to_cart_button, 
+.products .product_type_simple, 
+.products .product_type_variable, 
+.products .product_type_variation, 
+.products .product_type_grouped, 
+.products .product_type_external {
+  border-color: var(--color-sdj-primary);
+  background-color: var(--color-sdj-primary);
+  color: white;
+  border-radius: 0;
+}
+.products .product-category .category-details {
+  margin-top: 0;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  background-color: var(--color-sdj-primary);
+  color: white;
+  .woocommerce-loop-category__title {
+    text-transform: uppercase;
+    color: white;
+    mark.count {
+      display: none;
+    }
+  }
 }
 
 /*  Tailwind Styles */
@@ -115,6 +154,19 @@
   padding-right: 2rem !important;
 }
 
+.text-2xl,
+a.text-2xl,
+.btn.text-2xl,
+a.btn.text-2xl {
+  font-size: 1.5rem !important;
+  line-height: calc(2 / 1.5) !important;
+  & strong,
+  & em {
+    font-size: 1.5rem !important;
+    line-height: calc(2 / 1.5) !important;
+  }
+}
+
 
 .gap-0 {
   gap: 0 !important;
@@ -124,3 +176,28 @@
   text-transform: uppercase !important;
 }
 
+.btn img {
+  max-height: 20px;
+  width: auto !important;
+}
+
+
+/* Custom Classes */
+.bg-middle-left .agni-block-columns__background--image {
+  background-size: auto !important;
+  background-position: 0% 50% !important;
+}
+.bg-middle-right .agni-block-columns__background--image {
+  background-size: auto !important;
+  background-position: 100% 50% !important;
+}
+
+
+.mbtb-only.bg-middle-left,
+.mbtb-only.bg-middle-right {
+  @media (max-width: calc(1024px - 1px)) {
+    .agni-block-columns__background--image {
+      background-image: none !important;
+    }
+  }
+}

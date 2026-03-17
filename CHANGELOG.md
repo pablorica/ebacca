@@ -19,6 +19,13 @@ npm run build
 
 ---
 
+## [0.0.7] - 2026-02-26 
+
+### Updated
+
+ - [Nuevas secciones de la home](https://app.asana.com/1/355454733208534/project/1208748862540169/task/1213414369319672)
+
+
 ## [0.0.6] - 2026-02-26 
 
 ### Updated
