@@ -139,3 +139,27 @@ add_action('wp_footer', function () {
   </div>
   <?php
 });
+
+
+// Override the thumbnail size for category archives to 'woocommerce_single' (which is 600x600) instead of the default 'woocommerce_thumbnail' (which is 300x300). 
+// This is being used in wplugins/agni-builder/gutenberg-blocks/blocks/products-categories.php l.221
+add_filter('subcategory_archive_thumbnail_size', function ($size) {
+  return 'woocommerce_single'; // or 'full' 
+}, 999);
+
+
+
+// override the related products args to ensure that the number of products and columns are at least 1, preventing potential issues with zero or negative values. This is being used in parent template: themes/cartify/inc/product-layout/blocks/related.php l.36
+add_filter('woocommerce_output_related_products_args', 'sdjthm_child_fix_related_products_args', 999);
+
+function sdjthm_child_fix_related_products_args($args) {
+    if (isset($args['posts_per_page'])) {
+        $args['posts_per_page'] = max(1, (int) $args['posts_per_page']);
+    }
+
+    if (isset($args['columns'])) {
+        $args['columns'] = max(1, (int) $args['columns']);
+    }
+
+    return $args;
+}

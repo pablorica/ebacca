@@ -20,6 +20,18 @@ npm run build
 ---
 
 
+## [0.0.9] - 2026-03-18
+
+### Fix
+
+ - Fatal error on related products: New hook 'sdjthm_child_fix_related_products_args' to override the related products args to ensure that the number of products and columns are at least 1, preventing potential issues with zero or negative values. This is being used in parent template: themes/cartify/inc/product-layout/blocks/related.php l.36
+
+### Updated
+
+ - [Megamenus](https://app.asana.com/1/355454733208534/project/1208748862540169/task/1213442183474771) - Replaced 'woocommerce_thumbnail' by 'woocommerce_single' image sizes in category thumbnail. This is used on block  "Agni Product Cateogries", which is used in megamenus.
+
+
+
 ## [0.0.8] - 2026-03-17 
 
 ### Updated
