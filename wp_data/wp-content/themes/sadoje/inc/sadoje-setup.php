@@ -163,3 +163,31 @@ function sdjthm_child_fix_related_products_args($args) {
 
     return $args;
 }
+
+
+
+/*
+  * Show product documents only to logged in users.
+  * This is being used in plugins/woocommerce-product-documents/includes/class-wc-product-documents.php l. 122
+  *
+  * This hook is defined inside the Product Documents plugin, 
+  * typically in a class that builds the document sections before rendering them on the product page.
+  * 
+  * Conceptually, the flow is:
+  * 
+  *   Plugin gathers all documents for a product
+  *   Groups them into sections
+  *   Applies the filter
+  *   Outputs the result
+  * 
+  * So this filter intercepts right before rendering
+  */
+add_filter( 'wc_product_documents_get_sections', 'my_show_documents_only_to_logged_in_users', 10, 3 );
+
+function my_show_documents_only_to_logged_in_users( $sections, $collection, $include_empty ) {
+	if ( ! is_user_logged_in() ) {
+		return array();
+	}
+
+	return $sections;
+}

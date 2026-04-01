@@ -20,6 +20,13 @@ npm run build
 ---
 
 
+## [0.1.0] - 2026-04-01
+
+### Added
+
+ - [Imagenes y video en las fichas de producto](https://app.asana.com/1/355454733208534/project/1208748862540169/task/1213551796612956)
+    - Product Documents plugin
+
 ## [0.0.9] - 2026-03-18
 
 ### Fix
