@@ -19,6 +19,14 @@ npm run build
 
 ---
 
+## [0.1.1] - 2026-04-13
+
+### Updated
+
+ - Nuevo azul: #6ac6da 
+
+ - [Imagenes y video en las fichas de producto](https://app.asana.com/1/355454733208534/project/1208748862540169/task/1213551796612956)
+
 
 ## [0.1.0] - 2026-04-01
 

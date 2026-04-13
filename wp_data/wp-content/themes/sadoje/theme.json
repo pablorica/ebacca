@@ -3,7 +3,7 @@
   "settings": {
     "color": {
       "palette": [
-        { "name": "Accent", "slug": "accent", "color": "#8dc5d7" },
+        { "name": "Accent", "slug": "accent", "color": "#6ac6da" },
         { "name": "Text Primary", "slug": "text-primary", "color": "#222" },
         { "name": "Border Light", "slug": "border-light", "color": "#ccc" },
         { "name": "Border Lighter", "slug": "border-lighter", "color": "#ddd" },

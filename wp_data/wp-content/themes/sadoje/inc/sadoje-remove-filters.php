@@ -132,7 +132,7 @@ if (!Array.isArray(window.agni_builder_blocks.global_color_palette)) return;
 window.agni_builder_blocks.global_color_palette =
   window.agni_builder_blocks.global_color_palette.map(function (item) {
     if (item && item.name === 'Accent') {
-      item.color = '#8dc5d7';
+      item.color = '#6ac6da';
     }
     if (item && item.name === 'Background Lighter') {
       item.color = '#c20e7b';
