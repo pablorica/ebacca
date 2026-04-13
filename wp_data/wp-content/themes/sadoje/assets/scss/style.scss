@@ -10,6 +10,14 @@
   [ old blue: #8dc5d7 ( rgb(141,197,220) );]
   fucsia: #c20e7b (rgb(194,14,123) );
 
+  To update colour
+  themes/sadoje/assets/scss/style.scss
+  themes/sadoje/theme.json
+  themes/sadoje/inc/sadoje-remove-filters.php
+
+  And do not forget to update the style of custom buttons:
+  https://staging.ebacca.com/wp-admin/edit.php?post_type=ywctm-button-label
+
 */
 
 // Replace template colour yellow (#FCDFB0) to blue (#6ac6da - rgb(106,198,218) )
@@ -23,7 +31,7 @@
 
   --color-sdj-secondary: #c20e7b; // fucsia
 
-  --color-sdj-lighter-grey: #DDDDDD30; // lighter grey
+  --color-sdj-lighter-grey: #DDDDDD50; // lighter grey
 }
 .site-header-main, 
 .site-footer-main, 
