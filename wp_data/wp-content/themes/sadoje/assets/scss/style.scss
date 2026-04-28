@@ -172,6 +172,10 @@
   display: none;
 }
 
+.agni-product-layout-block-add_to_cart {
+  --agni_product_layout_add_to_cart_stock_visibility: visible !important;
+}
+
 /*  Tailwind Styles */
 
 .w-full {

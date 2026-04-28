@@ -19,6 +19,17 @@ npm run build
 
 ---
 
+## [0.1.2] - 2026-04-28
+
+### Added
+
+ - Compiled files
+
+
+### Updated
+
+ - Mostrar Stock al seleccionar producto
+
 ## [0.1.1] - 2026-04-13
 
 ### Updated

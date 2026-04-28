@@ -183,7 +183,7 @@ wp_data/wp-content/themes/sadoje/yarn-error.log
 wp_data/wp-content/themes/sadoje/yarn.lock
 wp_data/wp-content/themes/sadoje/package-lock.json
 wp_data/wp-content/themes/sadoje/composer.lock
-wp_data/wp-content/themes/sadoje/assets/css/style.css
-wp_data/wp-content/themes/sadoje/assets/css/*.map
+#wp_data/wp-content/themes/sadoje/assets/css/style.css
+#wp_data/wp-content/themes/sadoje/assets/css/*.map
 #wp_data/wp-content/themes/sadoje/theme.json
 
