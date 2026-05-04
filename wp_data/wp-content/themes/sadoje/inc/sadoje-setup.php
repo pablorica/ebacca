@@ -191,3 +191,150 @@ function my_show_documents_only_to_logged_in_users( $sections, $collection, $inc
 
 	return $sections;
 }
+
+
+/*
+  * Add a custom message after the price on the product page.
+  * This is being used in the parent template in themes/cartify/woocommerce/single-product/price.php l.10
+  *
+  * The 'woocommerce_get_price_html' filter is applied to the HTML output of the product price, allowing us to modify it before it's displayed on the product page.
+  * 
+  * The flow is:
+  * 
+  *   WooCommerce generates the price HTML for a product
+  *   Applies the 'woocommerce_get_price_html' filter to that HTML
+  *   Outputs the modified HTML on the product page
+  * 
+  * So this function adds a custom message right after the price.
+  */
+function custom_price_message( $price ) {
+  global $post;
+  $product_id = $post->ID;
+  $textafter = ' (precio según cantidad seleccionada)'; //content to be added
+  return  $price . $textafter .'<span class="textafter">' . '</span>'; 
+}
+//add_filter( 'woocommerce_get_price_html', 'custom_price_message' );
+
+
+/*
+  * Add a custom message to the availability text on the product page when the product is out of stock.
+  * This is being used in the parent template in themes/cartify/woocommerce/single-product/stock.php l.10
+  *
+  * The 'woocommerce_get_availability' filter is applied to the availability information of a product, allowing us to modify it before it's displayed on the product page.
+  * 
+  * The flow is:
+  * 
+  *   WooCommerce checks the stock status of a product
+  *   Applies the 'woocommerce_get_availability' filter to the availability information
+  *   Outputs the modified availability text on the product page
+  * 
+  * So this function replaces the default "Out of Stock" message with a custom message that includes a link for customers to inquire about restock dates.
+  */
+function availability_filter_func($availability)
+{
+  $availability['availability'] = str_ireplace(
+    'Agotado', 
+    '<a href="mailto:info@ebacca.com?Subject=Consulta%20de%20llegada%20de%20stock">Agotado · Haz CLIC AQUÍ para conocer la fecha prevista de stock.</a>', $availability['availability']
+  );
+  return $availability;
+}
+add_filter('woocommerce_get_availability', 'availability_filter_func');
+
+
+/** Create a new shortcode for the registration form: [wc_reg_form_ped]
+  * This is being used in the parent template in themes/cartify/woocommerce/myaccount/form-login.php l.10
+  *
+  * The 'wc_reg_form_ped' shortcode can be used to display the WooCommerce registration form on any page or post. 
+  * The function generates the HTML for the registration form, which is based on the default WooCommerce registration form template.
+  * 
+  * The flow is:
+  * 
+  *   User adds the [wc_reg_form_ped] shortcode to a page or post
+  *   When that page is rendered, WordPress processes the shortcode and calls the ped_separate_registration_form() function
+  *   The function generates the registration form HTML and returns it
+  *   The form is displayed on the page where the shortcode was placed
+  * 
+  * This allows us to have a separate registration form that can be placed anywhere on the site, independent of the default WooCommerce login/registration page.
+  */ 
+function ped_separate_registration_form() {
+   if ( is_admin() ) return;
+   if ( is_user_logged_in() ) return;
+   ob_start();
+   
+   // NOTE: THE FOLLOWING <FORM></FORM> IS COPIED FROM woocommerce\templates\myaccount\form-login.php
+   // IF WOOCOMMERCE RELEASES AN UPDATE TO THAT TEMPLATE, YOU MUST CHANGE THIS ACCORDINGLY
+    
+   ?>
+ 
+      <form method="post" class="woocommerce-form woocommerce-form-register register" <?php do_action( 'woocommerce_register_form_tag' ); ?> >
+ 
+         <?php do_action( 'woocommerce_register_form_start' ); ?>
+ 
+         <?php if ( 'no' === get_option( 'woocommerce_registration_generate_username' ) ) : ?>
+ 
+            <p class="woocommerce-form-row woocommerce-form-row--wide form-row form-row-wide">
+               <label for="reg_username"><?php esc_html_e( 'Username', 'woocommerce' ); ?>&nbsp;<span class="required">*</span></label>
+               <input type="text" class="woocommerce-Input woocommerce-Input--text input-text" name="username" id="reg_username" autocomplete="username" value="<?php echo ( ! empty( $_POST['username'] ) ) ? esc_attr( wp_unslash( $_POST['username'] ) ) : ''; ?>" /><?php // @codingStandardsIgnoreLine ?>
+            </p>
+ 
+         <?php endif; ?>
+ 
+         <p class="woocommerce-form-row woocommerce-form-row--wide form-row form-row-wide">
+            <label for="reg_email"><?php esc_html_e( 'Email address', 'woocommerce' ); ?>&nbsp;<span class="required">*</span></label>
+            <input type="email" class="woocommerce-Input woocommerce-Input--text input-text" name="email" id="reg_email" autocomplete="email" value="<?php echo ( ! empty( $_POST['email'] ) ) ? esc_attr( wp_unslash( $_POST['email'] ) ) : ''; ?>" /><?php // @codingStandardsIgnoreLine ?>
+         </p>
+ 
+         <?php if ( 'no' === get_option( 'woocommerce_registration_generate_password' ) ) : ?>
+ 
+            <p class="woocommerce-form-row woocommerce-form-row--wide form-row form-row-wide">
+               <label for="reg_password"><?php esc_html_e( 'Password', 'woocommerce' ); ?>&nbsp;<span class="required">*</span></label>
+               <input type="password" class="woocommerce-Input woocommerce-Input--text input-text" name="password" id="reg_password" autocomplete="new-password" />
+            </p>
+ 
+         <?php else : ?>
+ 
+            <p><?php esc_html_e( 'A password will be sent to your email address.', 'woocommerce' ); ?></p>
+ 
+         <?php endif; ?>
+ 
+         <?php do_action( 'woocommerce_register_form' ); ?>
+ 
+         <p class="woocommerce-FormRow form-row">
+            <?php wp_nonce_field( 'woocommerce-register', 'woocommerce-register-nonce' ); ?>
+            <button type="submit" class="woocommerce-Button button" name="register" value="<?php esc_attr_e( 'Register', 'woocommerce' ); ?>"><?php esc_html_e( 'Register', 'woocommerce' ); ?></button>
+         </p>
+ 
+         <?php do_action( 'woocommerce_register_form_end' ); ?>
+ 
+      </form>
+ 
+    
+   <?php
+     
+   return ob_get_clean();
+}
+add_shortcode( 'wc_reg_form_ped', 'ped_separate_registration_form' );
+
+/*
+  * Redirect users to a custom URL after registration.
+  * This is being used in the parent template in themes/cartify/woocommerce/myaccount/form-login.php l.10
+  *
+  * The 'registration_redirect' filter is applied to the URL that users are redirected to after they complete the registration process. 
+  * By returning a custom URL in this function, we can control where users are sent after they register on the site.
+  * 
+  * The flow is:
+  * 
+  *   User fills out the registration form and submits it
+  *   WordPress processes the registration and creates the user account
+  *   Applies the 'registration_redirect' filter to determine where to send the user next
+  *   User is redirected to the URL returned by this function
+  * 
+  * In this case, we are redirecting users to a contact page after they register, which could be useful for providing them with additional information or next steps.
+  */
+function ejr_redirect_on_registration() {
+	//return ('https://ebacca.com/contacto/');
+  $contact_page_url = get_permalink( get_page_by_path( 'contacto' ) );
+  return $contact_page_url;
+
+}
+add_filter ('registration_redirect', 'ejr_redirect_on_registration');
