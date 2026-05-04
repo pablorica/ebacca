@@ -328,53 +328,6 @@ function ped_separate_registration_form() {
 add_shortcode( 'wc_reg_form_ped', 'ped_separate_registration_form' );
 
 
-/*
-
-Debug in console
-const _orig = window.setTimeout;
-window.setTimeout = function(fn, delay, ...args) {
-  console.trace('setTimeout called with delay:', delay, fn?.toString?.().slice(0, 100));
-  return _orig(fn, delay, ...args);
-};
-
-
-// Stop the loop by neutralizing the resize trigger temporarily
-const _orig = window.setTimeout;
-window.setTimeout = function(fn, delay, ...args) {
-  const fnStr = fn?.toString?.() || '';
-  if (delay === 20 && fnStr.includes('wc_maybe_trigger_slide_position_reset')) {
-    return 0; // block ALL calls of this type completely
-  }
-  return _orig.apply(this, arguments);
-};
-
-// Also clear any already-queued ones
-let id = setTimeout(null, 0);
-while (id--) clearTimeout(id);
-
-
-// Count how many times found_variation fires per click
-let count = 0;
-jQuery(document).on('found_variation', function() {
-    count++;
-    console.log('found_variation fired:', count);
-});
-
-
-
-// Check the actual variation form element
-const form = jQuery('form.variations_form');
-const events = jQuery._data(form[0], 'events');
-console.log('found_variation on form:', events?.found_variation?.length);
-console.log('woocommerce_variation_has_changed on form:', events?.woocommerce_variation_has_changed?.length);
-
-// Also check document.body
-const bodyEvents = jQuery._data(jQuery('body')[0], 'events');
-console.log('found_variation on body:', bodyEvents?.found_variation?.length);
-
-*/
-
-
 
 /**
  * Force Cartify script to stop inifnite looping
