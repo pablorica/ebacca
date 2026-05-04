@@ -19,6 +19,13 @@ npm run build
 
 ---
 
+## [0.1.5] - 2026-05-04
+
+### Fix
+
+[Cartify + YWDPD Gallery Loop Bug](https://github.com/pablorica/ebacca/blob/main/Cartify_YWDPDGallery.md)
+
+
 
 ## [0.1.4] - 2026-05-04
 

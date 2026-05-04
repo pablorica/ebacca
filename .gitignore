@@ -136,6 +136,7 @@ wp_data/wp-content/themes/*
 !CHANGELOG.md
 !DOCKER.md
 !SERVER.md
+!Cartify_YWDPDGallery.md
 !composer.json
 !theme.json
 # Migration file

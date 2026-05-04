@@ -1,7 +1,7 @@
 # Codigo Wordpress Site for eBacca
 Infrastructure as code (Docker & Wordpress) project for eBacca
 
-[![version](https://img.shields.io/badge/version-0.1.3-pink.svg)](https://semver.org)
+[![version](https://img.shields.io/badge/version-0.1.5-pink.svg)](https://semver.org)
 
 
 
@@ -31,6 +31,12 @@ https://ebacca.com/
 
 * [Advanced Custom Fields](https://www.advancedcustomfields.com/pro/)
 * [All-in-One WP Migration and Backup](https://wordpress.org/plugins/all-in-one-wp-migration/)
+
+
+## Bugs & Fixes
+
+* [Cartify + YWDPD Gallery Loop Bug](https://github.com/pablorica/ebacca/blob/main/Cartify_YWDPDGallery.md)
+
 
 ## Acknowledgements
 

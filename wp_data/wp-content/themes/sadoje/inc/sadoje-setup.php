@@ -69,6 +69,18 @@ function sdjthm_child_enqueue_scripts() {
     );
   }
 
+  // Override the additional variation images script on the product page to fix the infinite loop issue. This is being used in the parent template in themes/cartify/woocommerce/single-product/additional-variation-images.php l.10
+  if (is_product()) {
+    wp_deregister_script('agni-additional-variation-images');
+    wp_enqueue_script(
+        'agni-additional-variation-images',
+        get_stylesheet_directory_uri() . '/assets/js/agni-additional-variation-images/agni-additional-variation-images.js',
+        ['jquery'],
+        '1.0.1',
+        true
+    );
+  }
+
 
     //https://developer.woocommerce.com/docs/theming/theme-development/conditional-tags
       /*
@@ -315,26 +327,74 @@ function ped_separate_registration_form() {
 }
 add_shortcode( 'wc_reg_form_ped', 'ped_separate_registration_form' );
 
-/*
-  * Redirect users to a custom URL after registration.
-  * This is being used in the parent template in themes/cartify/woocommerce/myaccount/form-login.php l.10
-  *
-  * The 'registration_redirect' filter is applied to the URL that users are redirected to after they complete the registration process. 
-  * By returning a custom URL in this function, we can control where users are sent after they register on the site.
-  * 
-  * The flow is:
-  * 
-  *   User fills out the registration form and submits it
-  *   WordPress processes the registration and creates the user account
-  *   Applies the 'registration_redirect' filter to determine where to send the user next
-  *   User is redirected to the URL returned by this function
-  * 
-  * In this case, we are redirecting users to a contact page after they register, which could be useful for providing them with additional information or next steps.
-  */
-function ejr_redirect_on_registration() {
-	//return ('https://ebacca.com/contacto/');
-  $contact_page_url = get_permalink( get_page_by_path( 'contacto' ) );
-  return $contact_page_url;
 
-}
-add_filter ('registration_redirect', 'ejr_redirect_on_registration');
+/*
+
+Debug in console
+const _orig = window.setTimeout;
+window.setTimeout = function(fn, delay, ...args) {
+  console.trace('setTimeout called with delay:', delay, fn?.toString?.().slice(0, 100));
+  return _orig(fn, delay, ...args);
+};
+
+
+// Stop the loop by neutralizing the resize trigger temporarily
+const _orig = window.setTimeout;
+window.setTimeout = function(fn, delay, ...args) {
+  const fnStr = fn?.toString?.() || '';
+  if (delay === 20 && fnStr.includes('wc_maybe_trigger_slide_position_reset')) {
+    return 0; // block ALL calls of this type completely
+  }
+  return _orig.apply(this, arguments);
+};
+
+// Also clear any already-queued ones
+let id = setTimeout(null, 0);
+while (id--) clearTimeout(id);
+
+
+// Count how many times found_variation fires per click
+let count = 0;
+jQuery(document).on('found_variation', function() {
+    count++;
+    console.log('found_variation fired:', count);
+});
+
+
+
+// Check the actual variation form element
+const form = jQuery('form.variations_form');
+const events = jQuery._data(form[0], 'events');
+console.log('found_variation on form:', events?.found_variation?.length);
+console.log('woocommerce_variation_has_changed on form:', events?.woocommerce_variation_has_changed?.length);
+
+// Also check document.body
+const bodyEvents = jQuery._data(jQuery('body')[0], 'events');
+console.log('found_variation on body:', bodyEvents?.found_variation?.length);
+
+*/
+
+
+
+/**
+ * Force Cartify script to stop inifnite looping
+ */
+add_action('wp_footer', function() {
+  if (is_product()) { ?>
+      <script>
+      jQuery(document).ready(function($) {
+          // Remove duplicate variation forms that shouldn't
+          // be triggering gallery/description updates
+          $('form.variations_form').each(function() {
+              var $parent = $(this).parent();
+              if ($parent.hasClass('agni-add-to-cart')) {
+                  // Unbind WooCommerce variation handlers from duplicate forms
+                  $(this).off('found_variation show_variation');
+                  // Also stop them from initializing wc_variation_form
+                  $(this).removeClass('variations_form');
+              }
+          });
+      });
+      </script>
+  <?php }
+}, 999);
