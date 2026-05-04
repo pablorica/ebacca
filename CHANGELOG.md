@@ -19,6 +19,12 @@ npm run build
 
 ---
 
+## [0.1.3] - 2026-05-04
+
+### Updated
+
+ - Remove Plugins: Code Snippets
+
 ## [0.1.2] - 2026-04-28
 
 ### Added
