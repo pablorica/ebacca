@@ -273,8 +273,11 @@ a.btn.text-2xl {
 }
 
 .btn img {
+  height: 20px;
   max-height: 20px;
   width: auto !important;
+  object-fit: contain;
+  margin-top: -2px;
 }
 
 
@@ -294,6 +297,19 @@ a.btn.text-2xl {
   @media (max-width: calc(1024px - 1px)) {
     .agni-block-columns__background--image {
       background-image: none !important;
+    }
+  }
+}
+
+.woocommerce .woocommerce-product-gallery {
+  .woocommerce-product-gallery__image.slick-slide {
+    display: flex;
+    aspect-ratio: 1 / 1;
+    align-items: center;
+  }
+ .woocommerce-product-gallery__nav .woocommerce-product-gallery__image {
+    video {
+      pointer-events: none;
     }
   }
 }

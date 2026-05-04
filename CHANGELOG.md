@@ -19,6 +19,16 @@ npm run build
 
 ---
 
+
+## [0.1.4] - 2026-05-04
+
+### Updated
+
+ - Remove Plugins: Code Snippets
+ - Added video to product page via Plugin: Really Simple Featured Video
+ - Removed plugin: WooCommerce Min and Max Quantities
+
+
 ## [0.1.3] - 2026-05-04
 
 ### Updated
