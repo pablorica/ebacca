@@ -1,4 +1,4 @@
-## Cartify + YWDPD Gallery Loop Bug — Fix Report
+## Cartify Product Page Loop Bug + YWDPD Gallery Loop Bug — Fix Report
 
 ### Symptoms
 - Product gallery repeatedly reloading on product pages when selecting a variation
@@ -29,6 +29,9 @@ The YITH WooCommerce Dynamic Pricing and Discounts (YWDPD) plugin amplified the 
 ### Fix Applied
 Added the following to the **child theme's `functions.php`**, which removes WooCommerce variation event handlers from the duplicate forms while leaving the main product form fully functional:
 
+
+**Version 1**
+
 ```php
 add_action('wp_footer', function() {
     if (is_product()) { ?>
@@ -48,6 +51,47 @@ add_action('wp_footer', function() {
         });
         </script>
     <?php }
+}, 999);
+```
+
+**Version 2**
+
+```php
+/**
+ * Fix Cartify infinite variation loop
+ *
+ * Root cause: agni_builder_frontend_products_ajax_pagination re-initializes
+ * wc_variation_form on product pages, which is only meant for shop listings.
+ */
+add_action('wp_footer', function() {
+  if (is_product()) { 
+  //error_log('Fix Cartify infinite variation loop')?>
+<script>
+  (function($) {
+    // FIX 1: Remove duplicate variation forms inside agni-add-to-cart
+    // containers that incorrectly fire gallery/description updates
+    $(document).ready(function() {
+      console.log('Removing duplicate variation forms inside agni-add-to-cart containers');
+      $('form.variations_form').each(function() {
+        if ($(this).parent().hasClass('agni-add-to-cart')) {
+          $(this).off('found_variation show_variation');
+          $(this).removeClass('variations_form');
+        }
+      });
+
+      // FIX 2: Kill agni_builder_frontend_products_ajax_pagination
+      // entirely on product pages — it's a shop listing feature
+      // that should never run here
+      if ($.agni_builder_frontend_products_ajax_pagination) {
+        $.agni_builder_frontend_products_ajax_pagination = function() {
+          return; // no-op on product pages
+        };
+      }
+    });
+
+  })(jQuery);
+</script>
+<?php }
 }, 999);
 ```
 

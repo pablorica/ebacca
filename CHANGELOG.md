@@ -19,6 +19,14 @@ npm run build
 
 ---
 
+## [0.1.7] - 2026-05-05
+
+### Fix
+
+[Cartify Product Page Loop Bug](https://github.com/pablorica/ebacca/blob/main/Cartify_YWDPDGallery.md)
+
+
+
 ## [0.1.6] - 2026-05-05
 
 ### Update

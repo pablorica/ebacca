@@ -330,24 +330,38 @@ add_shortcode( 'wc_reg_form_ped', 'ped_separate_registration_form' );
 
 
 /**
- * Force Cartify script to stop inifnite looping
+ * Fix Cartify infinite variation loop
+ *
+ * Root cause: agni_builder_frontend_products_ajax_pagination re-initializes
+ * wc_variation_form on product pages, which is only meant for shop listings.
  */
 add_action('wp_footer', function() {
-  if (is_product()) { ?>
-      <script>
-      jQuery(document).ready(function($) {
-          // Remove duplicate variation forms that shouldn't
-          // be triggering gallery/description updates
-          $('form.variations_form').each(function() {
-              var $parent = $(this).parent();
-              if ($parent.hasClass('agni-add-to-cart')) {
-                  // Unbind WooCommerce variation handlers from duplicate forms
-                  $(this).off('found_variation show_variation');
-                  // Also stop them from initializing wc_variation_form
-                  $(this).removeClass('variations_form');
-              }
-          });
+  if (is_product()) { 
+  //error_log('Fix Cartify infinite variation loop')?>
+<script>
+  (function($) {
+    // FIX 1: Remove duplicate variation forms inside agni-add-to-cart
+    // containers that incorrectly fire gallery/description updates
+    $(document).ready(function() {
+      console.log('Removing duplicate variation forms inside agni-add-to-cart containers');
+      $('form.variations_form').each(function() {
+        if ($(this).parent().hasClass('agni-add-to-cart')) {
+          $(this).off('found_variation show_variation');
+          $(this).removeClass('variations_form');
+        }
       });
-      </script>
-  <?php }
+
+      // FIX 2: Kill agni_builder_frontend_products_ajax_pagination
+      // entirely on product pages — it's a shop listing feature
+      // that should never run here
+      if ($.agni_builder_frontend_products_ajax_pagination) {
+        $.agni_builder_frontend_products_ajax_pagination = function() {
+          return; // no-op on product pages
+        };
+      }
+    });
+
+  })(jQuery);
+</script>
+<?php }
 }, 999);
