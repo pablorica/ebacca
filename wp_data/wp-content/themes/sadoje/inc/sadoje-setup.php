@@ -338,7 +338,7 @@ add_shortcode( 'wc_reg_form_ped', 'ped_separate_registration_form' );
  */
 add_action('wp_enqueue_scripts', function() {
   if (is_product()) {
-    error_log('Dequeueing agni-builder-frontend-scripts on product page to fix infinite variation loop');
+    //error_log('Dequeueing agni-builder-frontend-scripts on product page to fix infinite variation loop');
     wp_dequeue_script('agni-builder-frontend-scripts');
     wp_deregister_script('agni-builder-frontend-scripts');
   }
