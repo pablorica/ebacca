@@ -301,6 +301,8 @@ a.btn.text-2xl {
   }
 }
 
+
+/* Video on product gallery */
 .woocommerce .woocommerce-product-gallery {
   .woocommerce-product-gallery__image.slick-slide {
     display: flex;
@@ -312,4 +314,25 @@ a.btn.text-2xl {
       pointer-events: none;
     }
   }
+}
+
+
+/* Min/Max quantity message */
+.ywmmq-rules-wrapper.entry-summary ul {
+ margin: 0;
+ padding: 0;
+}
+.ywmmq-rules-wrapper.entry-summary ul li {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+ }
+/* Hide default empty/min=0 message */
+.ywmmq-rules-wrapper.entry-summary > ul {
+  display: none;
+}
+
+/* Show variation-specific message */
+.ywmmq-rules-wrapper .ywmmq-rules-wrapper > ul {
+  display: block;
 }

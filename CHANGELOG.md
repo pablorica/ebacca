@@ -19,6 +19,12 @@ npm run build
 
 ---
 
+## [0.1.6] - 2026-05-05
+
+### Update
+
+- [Cantidad mínima por variación (tamaño)](https://app.asana.com/1/355454733208534/project/1208748862540169/task/1214507643178912)
+
 ## [0.1.5] - 2026-05-04
 
 ### Fix
