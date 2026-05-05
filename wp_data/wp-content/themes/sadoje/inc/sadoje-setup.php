@@ -328,40 +328,35 @@ function ped_separate_registration_form() {
 add_shortcode( 'wc_reg_form_ped', 'ped_separate_registration_form' );
 
 
-
 /**
  * Fix Cartify infinite variation loop
- *
- * Root cause: agni_builder_frontend_products_ajax_pagination re-initializes
- * wc_variation_form on product pages, which is only meant for shop listings.
+ * 
+ * Root cause: agni-builder's scripts.js runs agni_builder_frontend_products_ajax_pagination
+ * on product pages, which calls wc_variation_form() in its Ajax success callback,
+ * re-initializing the variation form and creating an infinite loop.
+ * This script is only needed on shop/archive pages, not product pages.
  */
-add_action('wp_footer', function() {
-  if (is_product()) { 
-  //error_log('Fix Cartify infinite variation loop')?>
-<script>
-  (function($) {
-    // FIX 1: Remove duplicate variation forms inside agni-add-to-cart
-    // containers that incorrectly fire gallery/description updates
-    $(document).ready(function() {
-      console.log('Removing duplicate variation forms inside agni-add-to-cart containers');
-      $('form.variations_form').each(function() {
-        if ($(this).parent().hasClass('agni-add-to-cart')) {
-          $(this).off('found_variation show_variation');
-          $(this).removeClass('variations_form');
-        }
-      });
+add_action('wp_enqueue_scripts', function() {
+  if (is_product()) {
+    error_log('Dequeueing agni-builder-frontend-scripts on product page to fix infinite variation loop');
+    wp_dequeue_script('agni-builder-frontend-scripts');
+    wp_deregister_script('agni-builder-frontend-scripts');
+  }
+}, 999);
 
-      // FIX 2: Kill agni_builder_frontend_products_ajax_pagination
-      // entirely on product pages — it's a shop listing feature
-      // that should never run here
-      if ($.agni_builder_frontend_products_ajax_pagination) {
-        $.agni_builder_frontend_products_ajax_pagination = function() {
-          return; // no-op on product pages
-        };
+// Also remove duplicate variation forms on product pages
+add_action('wp_footer', function() {
+  if (is_product()) { ?>
+<script>
+  jQuery(document).ready(function($) {
+    console.log('Fix Cartify infinite variation loop');
+    $('form.variations_form').each(function() {
+      if ($(this).parent().hasClass('agni-add-to-cart')) {
+        $(this).off('found_variation show_variation');
+        $(this).removeClass('variations_form');
       }
     });
-
-  })(jQuery);
+  });
 </script>
-<?php }
+  <?php }
 }, 999);

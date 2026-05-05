@@ -26,7 +26,10 @@ The YITH WooCommerce Dynamic Pricing and Discounts (YWDPD) plugin amplified the 
 6. Found 3 duplicate variation forms in the DOM via `jQuery('form.variations_form').length`
 7. Confirmed Forms 1 and 2 were inside `agni-add-to-cart` containers (Cartify's quick-add feature)
 
-### Fix Applied
+### Fix Applied 
+
+#### Note: this is not longer working, please go to next section *Final Fix* 
+
 Added the following to the **child theme's `functions.php`**, which removes WooCommerce variation event handlers from the duplicate forms while leaving the main product form fully functional:
 
 
@@ -95,6 +98,67 @@ add_action('wp_footer', function() {
 }, 999);
 ```
 
+
+Excellent! 🎉 That's a clean and definitive fix. Let's document this properly for your records:
+
+---
+
+## Final Fix
+
+### Root Cause (Confirmed)
+`agni-builder`'s `scripts.js` runs `agni_builder_frontend_products_ajax_pagination` on **every page**, including product pages. This function makes an Ajax call and in its success callback calls `wc_variation_form()`, which re-initializes the entire WooCommerce variation form. That re-initialization triggers `found_variation` again, creating an infinite loop.
+
+This script is a **shop/archive listing feature** that has no business running on single product pages.
+
+### Final Fix
+Two things in child theme `functions.php`:
+
+```php
+/**
+ * Fix Cartify infinite variation loop
+ *
+ * Root cause: agni-builder's scripts.js runs agni_builder_frontend_products_ajax_pagination
+ * on product pages, calling wc_variation_form() in its Ajax success callback and
+ * creating an infinite found_variation loop.
+ * This script is only needed on shop/archive pages, not single product pages.
+ */
+add_action('wp_enqueue_scripts', function() {
+    if (is_product()) {
+        wp_dequeue_script('agni-builder-frontend-scripts');
+        wp_deregister_script('agni-builder-frontend-scripts');
+    }
+}, 999);
+
+// Also remove duplicate variation forms that Cartify renders
+// inside agni-add-to-cart containers (quick-add feature)
+add_action('wp_footer', function() {
+    if (is_product()) { ?>
+        <script>
+        jQuery(document).ready(function($) {
+            $('form.variations_form').each(function() {
+                if ($(this).parent().hasClass('agni-add-to-cart')) {
+                    $(this).off('found_variation show_variation');
+                    $(this).removeClass('variations_form');
+                }
+            });
+        });
+        </script>
+    <?php }
+}, 999);
+```
+
+### What to report to AgniHD
+Report this to the Cartify/AgniHD support team on ThemeForest — `agni_builder_frontend_products_ajax_pagination` should be scoped to archive/shop pages only, with a check like:
+
+```js
+if ($('.shop-single-page-container').length) return;
+```
+
+This is a bug that will affect any Cartify site using YWDPD or similar variation-aware plugins.
+
+---
+
+
 ### Remaining Issue
 Occasional minor looping still occurs rarely. This is likely due to a race condition between Cartify's `agni-additional-variation-images.js` Ajax call and the `product_gallery_slider` reinitialization firing a stray `resize` event. Monitor in production — if it becomes consistent, the next step would be adding a guard flag inside `agni-additional-variation-images.js` via a child theme override.
 
@@ -126,7 +190,4 @@ Load script:
 - **Plugin involved:** YITH WooCommerce Dynamic Pricing and Discounts (YWDPD)
 - **WooCommerce:** active
 - **Fix location:** Child theme `functions.php`
-
-### Recommendation
-Report this bug to the Cartify/AgniHD support team on ThemeForest with this report — three `variations_form` instances on a single product page is a Cartify bug that will affect any site using variation-aware plugins alongside their quick-add feature.
 
