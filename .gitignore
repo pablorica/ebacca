@@ -136,11 +136,14 @@ wp_data/wp-content/themes/*
 !CHANGELOG.md
 !DOCKER.md
 !SERVER.md
-!Cartify_YWDPDGallery.md
 !composer.json
 !theme.json
 # Migration file
 !*.sql.gz
+
+# Issues & bugs reports
+!Cartify_YWDPDGallery.md
+!mysql_issue.md
 
 # track example files, if they exist
 !*.example
