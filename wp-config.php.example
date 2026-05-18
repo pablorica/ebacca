@@ -1,0 +1,54 @@
+<?php
+// === Load DB creds from env (set in docker-compose) ===
+define('DB_NAME',     getenv('WORDPRESS_DB_NAME')     ?: getenv('MYSQL_DATABASE') ?: 'wordpress');
+define('DB_USER',     getenv('WORDPRESS_DB_USER')     ?: getenv('MYSQL_USER')     ?: 'wordpress');
+define('DB_PASSWORD', getenv('WORDPRESS_DB_PASSWORD') ?: getenv('MYSQL_PASSWORD') ?: 'wordpress');
+define('DB_HOST',     getenv('WORDPRESS_DB_HOST')     ?: 'db:3306');
+
+define('DB_CHARSET', 'utf8mb4');
+define('DB_COLLATE', '');
+
+// Table prefix
+$table_prefix = getenv('WORDPRESS_TABLE_PREFIX') ?: 'wpcq_';
+
+// Reverse proxy / Caddy HTTPS detection
+if (!empty($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https') {
+  $_SERVER['HTTPS'] = 'on';
+}
+
+// Site URLs (override via env if you want)
+$port = getenv('WORDPRESS_SSL_PORT') ?: '443';
+$wphome = getenv('WORDPRESS_HOME') ? getenv('WORDPRESS_HOME').":$port" : "https://wordpress.localhost:$port";
+define('WP_HOME',    getenv('WP_HOME')    ?: $wphome);
+define('WP_SITEURL', getenv('WP_SITEURL') ?: $wphome);
+define('FORCE_SSL_ADMIN', true);
+
+
+// Salts — copy the ones from your current file, or generate new and paste here:
+define( 'AUTH_KEY',         getenv('WORDPRESS_AUTH_KEY',         'yRVS=8WU$a!>~ghh:IW=X$2]I:UU^9SVx>6ix^|@ctR(?@r5# y&|hPx2e,p7mIE') );
+define( 'SECURE_AUTH_KEY',  getenv('WORDPRESS_SECURE_AUTH_KEY',  '-Of~J~TV]1Z6VP3gX$[*;i:dRs}r0yI+MkP9,R2@8R3K^7<{YaqRTaDEh%+|c,(C') );
+define( 'LOGGED_IN_KEY',    getenv('WORDPRESS_LOGGED_IN_KEY',    ',<!YqOa^T}yLm-9!A<=x_UivVQP^Wa~`9hv1U26uV(7ngF3I1L{rdL;|u&~r7hlE') );
+define( 'NONCE_KEY',        getenv('WORDPRESS_NONCE_KEY',        '1~iHA$s%W2^lalU3l|zKmaxDo5#q#Wx)ad9>]<gPs= EWwr-RN<yPLh&sO4LWNqu') );
+define( 'AUTH_SALT',        getenv('WORDPRESS_AUTH_SALT',        'GCR2f(/RN$;uisJ|~wD2 CfrO66+27w5K6+&97]<1C-6s6-@*-h~EoSb>(N{}2tS') );
+define( 'SECURE_AUTH_SALT', getenv('WORDPRESS_SECURE_AUTH_SALT', 'Qs@+ZPfh RSdt@{}y,mn8%Eq(iQr,9^3rsXU@rGW-{M$j(p,C#af-y5Q?9CpA3]|') );
+define( 'LOGGED_IN_SALT',   getenv('WORDPRESS_LOGGED_IN_SALT',   'Z<uGs?t[gCM64K$ZibC|axr`J!Ko;c,1z<`)}z3om&X&P+gkcQCD:h565t=26w6k') );
+define( 'NONCE_SALT',       getenv('WORDPRESS_NONCE_SALT',       'P{,D?kLhN=v?h6d`+S^b4-Z<@xA?dI?Opf>|^3ud1/DFGMw7-!3{ =I,ufT66>N%5') );
+
+
+//define('WP_ALLOW_REPAIR', true);
+
+// Debug flags (tweak as you like)
+if (!defined('WP_DEBUG')) define('WP_DEBUG', false);
+if (!defined('WP_DEBUG_LOG')) define('WP_DEBUG_LOG', true);
+if (!defined('WP_DEBUG_DISPLAY')) define('WP_DEBUG_DISPLAY', false);
+
+
+// Logging (your compose maps ./logs -> /var/www/html/logs)
+ini_set('log_errors',TRUE);
+ini_set('error_reporting', E_ALL);
+ini_set('error_log', dirname(__FILE__) . '/logs/error.log');
+   
+
+// ABSPATH and bootstrap
+if (!defined('ABSPATH')) define('ABSPATH', __DIR__ . '/');
+require_once ABSPATH . 'wp-settings.php';
