@@ -35,6 +35,8 @@ https://ebacca.com/
 
 ## Bugs & Fixes
 
+* [WordPress / MySQL Incident Report](https://github.com/pablorica/ebacca/blob/main/mysql_issue.md)
+
 * [Cartify + YWDPD Gallery Loop Bug](https://github.com/pablorica/ebacca/blob/main/Cartify_YWDPDGallery.md)
 
 

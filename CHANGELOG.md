@@ -19,7 +19,13 @@ npm run build
 
 ---
 
+
 ## [0.1.8] - 2026-05-18
+
+### Fixed
+
+- `Error establishing a database connection` on production server. This was caused by a MySQL issue that was resolved by the hosting provider. For more details, see the incident report: [WordPress / MySQL Incident Report](https://github.com/pablorica/ebacca/blob/main/mysql_issue.md)
+
 
 ### Added
 
