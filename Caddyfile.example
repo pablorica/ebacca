@@ -1,0 +1,51 @@
+# Optional: HTTP on 8080 → redirect to HTTPS:8443
+# http://ebacca.localhost:8080 {
+#  redir https://ebacca.localhost:8443{uri}
+# }
+
+# --- WordPress  ---
+https://{$CADDY_HOSTNAME:ebacca.localhost}:{$WORDPRESS_SSL_PORT:8450} {
+	tls /etc/caddy/certs/ebacca.localhost.pem /etc/caddy/certs/ebacca.localhost-key.pem
+  encode zstd gzip
+
+  # --- Uploads routing from production server ---
+  # Everything under uploads (match all medial)
+  @remoteUploads path /wp-content/uploads/*
+
+  # Proxy uploads to production
+  handle @remoteUploads {
+    root * /var/www/html
+    # Optional: allow <img> hotlinking to work from your dev pages
+    # (not needed for plain <img>, but helpful for JS fetch/CORS)
+    header Access-Control-Allow-Origin *
+  
+    # Serve locally if the file exists on disk...
+    @localFile file
+    handle @localFile {
+      # 'file_server' is the handler that serves static files straight off disk
+      file_server
+    }
+    # ...otherwise fall back to production
+    handle {
+      reverse_proxy https://{$CADDY_PRODUCTION_DOMAIN:ebacca.com} {
+        # Make upstream treat it as first-party
+        header_up Host {$CADDY_PRODUCTION_DOMAIN:ebacca.com}
+        # This line is deprecated because reverse_proxy already sets X-Forwarded-Host to the incoming host by default.
+        #header_up X-Forwarded-Host {host}
+        header_up X-Forwarded-Proto https
+        # Strip any referrer to avoid hotlink rules
+        header_up -Referer
+      }
+    }
+  }
+
+	reverse_proxy wordpress:80
+}
+
+# --- phpMyAdmin ---
+https://pma.{$CADDY_HOSTNAME:ebacca.localhost}:{$WORDPRESS_SSL_PORT:8450} {
+	tls /etc/caddy/certs/ebacca.localhost.pem /etc/caddy/certs/ebacca.localhost-key.pem
+  encode zstd gzip
+  # Everything else → phpMyAdmin
+	reverse_proxy phpmyadmin:80
+}

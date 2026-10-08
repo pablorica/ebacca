@@ -19,6 +19,16 @@ npm run build
 
 ---
 
+## [1.0.1] - 2026-10-08
+
+### Updated
+
+ - Caddyfile to get remote uploads
+
+## [1.0.0] - 2026-10-08
+
+### Go Live
+
 ## [0.1.9] - 2026-05-18
 
 ### Fixed
