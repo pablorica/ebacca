@@ -1,7 +1,7 @@
 # Codigo Wordpress Site for eBacca
 Infrastructure as code (Docker & Wordpress) project for eBacca
 
-[![version](https://img.shields.io/badge/version-1.0.0-green.svg)](https://semver.org)
+[![version](https://img.shields.io/badge/version-1.0.2-green.svg)](https://semver.org)
 
 
 
@@ -21,6 +21,16 @@ https://ebacca.com/
 ### Docker Installation
 
 [DOCKER.md](https://github.com/pablorica/ebacca/blob/main/DOCKER.md)
+
+
+### Template compilation
+
+```bash
+cd ~/Dockers/ebacca/wp_data/wp-content/themes/sadoje
+npm run build            
+## OR 
+npm run watch
+```
 
 
 ## Required Plugins

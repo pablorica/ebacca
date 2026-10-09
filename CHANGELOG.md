@@ -6,18 +6,33 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
 
-
-# Quick reload after big changes (if you are using DOCKER)
-
-cd ~/Dockers/ebacca
-docker compose up -d --force-recreate
-
-cd ~/Dockers/ebacca/wp-content/themes/sadoje
-npm run build            
-## OR npm run watch
-
-
 ---
+
+## [1.0.2] - 2026-10-09
+
+### Updated
+
+ - [Formulario de Muestrario](https://app.asana.com/1/355454733208534/project/1208748862540169/task/1215527966693105)
+  - Muestrario form (Contact Form 7, ID 1869): fields are now prefilled with the
+    logged-in customer's WooCommerce data (name, email, phone, company, CIF,
+    billing and shipping address). Logged-out visitors see the empty form as before.
+  - CIF sync (`ebacca_sync_cif_meta`): when any of the user metas
+    `afreg_additional_1249`, `billing_nif` or `_wc_billing/apg/nif` changes, the
+    new value is copied to the other two. Empty values are not propagated.
+
+### Notes
+- The CIF in the Muestrario form is read from `afreg_additional_1249` (the value
+  customers see and edit in their account).
+- The CIF is stored by two plugins (Custom User Registration Fields for
+  WooCommerce and WC - APG NIF/CIF/NIE Field) in separate metas. The sync is a
+  temporary workaround until the fields are unified; see `ebacca-cif-cleanup.md`.
+- The sync only applies to future changes. Existing customers with mismatched
+  CIF values are not corrected by this update.
+- Shipping CIF metas (`shipping_nif`, `_wc_shipping/apg/nif`) are not synced.
+- Existing orders are not modified.
+
+
+
 
 ## [1.0.1] - 2026-10-08
 

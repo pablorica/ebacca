@@ -360,3 +360,117 @@ add_action('wp_footer', function() {
 </script>
   <?php }
 }, 999);
+
+
+/**
+ * Prefill the CF7 "muestrario" form with WooCommerce customer data.
+ */
+add_filter( 'wpcf7_form_tag', function ( $tag ) {
+
+  if ( is_admin() || ! is_user_logged_in() || ! class_exists( 'WC_Customer' ) ) {
+      return $tag;
+  }
+
+  $form = wpcf7_get_current_contact_form();
+  if ( ! $form || 1869 !== (int) $form->id() ) { // form ID
+      return $tag;
+  }
+
+  static $data = null;
+
+  if ( null === $data ) {
+      $user_id  = get_current_user_id();
+      $customer = new WC_Customer( $user_id );
+
+      $countries = array(
+          'ES' => 'España',
+          'PT' => 'Portugal',
+          'FR' => 'Francia',
+          'IT' => 'Italia',
+          'GB' => 'Reino Unido',
+      );
+
+      $country_label = function ( $code ) use ( $countries ) {
+          if ( '' === $code ) {
+              return '';
+          }
+          return $countries[ $code ] ?? 'Otro';
+      };
+
+      // WooCommerce stores state codes (e.g. "PO"); convert to the name ("Pontevedra").
+      $state_name = function ( $country, $state ) {
+          $states = WC()->countries->get_states( $country );
+          return $states[ $state ] ?? $state;
+      };
+
+      $name = trim( $customer->get_billing_first_name() . ' ' . $customer->get_billing_last_name() );
+
+      $data = array(
+          'your-name'         => $name ?: $customer->get_display_name(),
+          'your-email'        => $customer->get_billing_email() ?: $customer->get_email(),
+          'your-phone'        => $customer->get_billing_phone(),
+          'your-company'      => $customer->get_billing_company(),
+          'your-company-cif'  => get_user_meta( $user_id, 'afreg_additional_1249', true ),
+
+          'billing-address1'  => $customer->get_billing_address_1(),
+          'billing-address2'  => $customer->get_billing_address_2(),
+          'billing-city'      => $customer->get_billing_city(),
+          'billing-county'    => $state_name( $customer->get_billing_country(), $customer->get_billing_state() ),
+          'billing-postcode'  => $customer->get_billing_postcode(),
+          'billing-country'   => $country_label( $customer->get_billing_country() ),
+
+          'shipping-address1' => $customer->get_shipping_address_1(),
+          'shipping-address2' => $customer->get_shipping_address_2(),
+          'shipping-city'     => $customer->get_shipping_city(),
+          'shipping-county'   => $state_name( $customer->get_shipping_country(), $customer->get_shipping_state() ),
+          'shipping-postcode' => $customer->get_shipping_postcode(),
+          'shipping-country'  => $country_label( $customer->get_shipping_country() ),
+      );
+  }
+
+  $name = $tag['name'] ?? '';
+  if ( empty( $data[ $name ] ) ) {
+      return $tag;
+  }
+
+  if ( 'select' === $tag['basetype'] ) {
+      // Selects are preselected via a 1-based "default:N" option.
+      $index = array_search( $data[ $name ], $tag['values'], true );
+      if ( false !== $index ) {
+          $tag['options'][] = 'default:' . ( $index + 1 );
+      }
+  } else {
+      $tag['values'] = array( $data[ $name ] );
+  }
+
+  return $tag;
+} );
+
+/**
+ * Keep the duplicated CIF/NIF user metas in sync.
+ */
+function ebacca_sync_cif_meta( $meta_id, $user_id, $meta_key, $meta_value ) {
+  static $syncing = false;
+  static $winner  = array(); // first new value seen per user in this request
+
+  $keys = array( 'afreg_additional_1249', 'billing_nif', '_wc_billing/apg/nif' );
+
+  if ( $syncing || ! in_array( $meta_key, $keys, true ) ) {
+      return;
+  }
+
+  if ( ! isset( $winner[ $user_id ] ) ) {
+      if ( ! is_string( $meta_value ) || '' === trim( $meta_value ) ) {
+          return; // never let an empty value wipe the others
+      }
+      $winner[ $user_id ] = $meta_value;
+  }
+
+  $syncing = true;
+  foreach ( $keys as $key ) {
+      update_user_meta( $user_id, $key, wp_slash( $winner[ $user_id ] ) );
+  }
+  $syncing = false;
+}
+add_action( 'updated_user_meta', 'ebacca_sync_cif_meta', 10, 4 );
+add_action( 'added_user_meta', 'ebacca_sync_cif_meta', 10, 4 );
