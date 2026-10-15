@@ -8,6 +8,22 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ---
 
+## [1.0.3] - 2026-10-15
+
+### Added
+- Added new translatable strings to the WooCommerce login form:
+  - "Don't have an account yet?"
+  - "Register here."
+
+### Updated
+- Updated the `sadoje.pot` translation template to include the latest strings.
+- Updated the Spanish translation (`sadoje-es_ES.po`).
+
+### Documentation
+- Added `TRANSLATIONS.md` documenting how to manage translations using Loco Translate, including template synchronisation, translation updates and the correct process for adding new strings.
+
+
+
 ## [1.0.2] - 2026-10-09
 
 ### Updated

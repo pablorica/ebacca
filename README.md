@@ -15,12 +15,13 @@ https://staging.ebacca.com/
 
 https://ebacca.com/
 
+---
 
 ## Installation
 
 ### Docker Installation
 
-[DOCKER.md](https://github.com/pablorica/ebacca/blob/main/DOCKER.md)
+[DOCKER.md](docs/DOCKER.md)
 
 
 ### Template compilation
@@ -32,6 +33,91 @@ npm run build
 npm run watch
 ```
 
+
+---
+
+## Cartify Theme Overrides
+
+The website uses the **Sadoje child theme**, based on the Cartify parent theme.
+
+Some Cartify functions have been overridden to accommodate project-specific requirements without modifying the parent theme directly.
+
+### Custom Override File
+
+**File:** `sadoje-override-cartify.php`
+
+This file contains custom implementations of selected Cartify functions.
+
+It must be loaded from the child theme's `functions.php` **before the parent theme initialises its functions**.
+
+Cartify supports this approach for certain functions by checking `function_exists()` before defining them.
+
+### Header Login Panel — Custom Registration URL
+
+**Overridden function:** `cartify_header_myaccount_login_form()`
+
+**Original location:**
+
+`wp-content/themes/cartify/inc/header/header-builder-block-processor.php`
+
+**Purpose:**
+
+The website uses a custom registration form built with **Gravity Forms**, rather than WooCommerce's default registration form.
+
+- **Registration page:** `/registro/`
+- **Registration system:** Gravity Forms
+- **Login and account management:** WooCommerce
+
+The original Cartify login panel directs the Register button to the WooCommerce My Account page.
+
+The Sadoje override changes this link to:
+
+```php
+home_url( '/registro/' )
+```
+
+All other functionality from the original Cartify login panel has been preserved, including the WooCommerce login form, social login options and existing HTML structure.
+
+### Maintenance Notes
+
+- Never modify the Cartify parent theme directly.
+- The override file must be loaded before the parent theme defines the corresponding functions.
+- Only override functions that Cartify allows to be redefined, typically through `function_exists()` checks.
+- After updating Cartify, compare the overridden functions with their latest parent theme implementations to identify any changes that may need to be incorporated.
+- If the registration page slug changes, update the URL in `sadoje-override-cartify.php`.
+- Keep customisations as small as possible to reduce maintenance requirements.
+
+---
+
+## Forms
+
+### Gravity Forms
+
+#### User Registration
+
+The website uses a **custom registration form built with Gravity Forms**, rather than the default WooCommerce registration form.
+
+- **Registration page:** `/registro/`
+- **Registration system:** Gravity Forms
+- **Login and account management:** WooCommerce My Account
+
+The registration link in the Cartify theme's header login panel has been customised to point to the Gravity Forms registration page:
+
+```php
+home_url( '/registro/' )
+```
+
+**Important:** When modifying the registration functionality or updating the theme, ensure that the Register button continues to link to `/registro/` rather than the default WooCommerce My Account page.
+
+The Gravity Forms registration form should also be checked when making changes to user registration fields or account creation workflows.
+
+---
+
+## Translations
+
+ - [TRANSLATIONS.md](docs/TRANSLATIONS.md)
+
+---
 
 ## Required Plugins
 

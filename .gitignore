@@ -6,6 +6,9 @@
 .*
 ~*
 
+# ignore all files ending with ~
+*~
+
 # ignore node dependency directories
 node_modules/
 dist/
@@ -134,12 +137,13 @@ wp_data/wp-content/themes/*
 !.phpcs.xml.dist
 !README.md
 !CHANGELOG.md
-!DOCKER.md
-!SERVER.md
 !composer.json
 !theme.json
 # Migration file
 !*.sql.gz
+
+# track docs, if they exist
+!docs/
 
 # Issues & bugs reports
 !Cartify_YWDPDGallery.md
