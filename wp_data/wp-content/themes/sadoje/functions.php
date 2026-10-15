@@ -20,6 +20,7 @@ if (!defined('ABSPATH')) {
 $child_includes = array(
     '/sadoje-setup.php',
     '/sadoje-remove-filters.php',
+    '/sadoje-override-cartify.php',
 );
 foreach ( $child_includes  as $file ) {
 	require_once get_theme_file_path( 'inc' . $file );

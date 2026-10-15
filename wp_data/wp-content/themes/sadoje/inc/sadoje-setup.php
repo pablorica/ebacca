@@ -474,3 +474,23 @@ function ebacca_sync_cif_meta( $meta_id, $user_id, $meta_key, $meta_value ) {
 }
 add_action( 'updated_user_meta', 'ebacca_sync_cif_meta', 10, 4 );
 add_action( 'added_user_meta', 'ebacca_sync_cif_meta', 10, 4 );
+
+
+/**
+ * Add a registration link to the WooCommerce login form.
+ *
+ * Registration is handled through a custom Gravity Forms
+ * page instead of the default WooCommerce registration.
+ */
+add_action( 'woocommerce_login_form_end', 'sadoje_login_registration_link' );
+
+function sadoje_login_registration_link() {
+    ?>
+    <p class="woocommerce-login-register-link">
+        <?php esc_html_e( 'Don\'t have an account yet?', 'sadoje' ); ?>
+        <a href="<?php echo esc_url( home_url( '/registro/' ) ); ?>">
+            <?php esc_html_e( 'Register here.', 'sadoje' ); ?>
+        </a>
+    </p>
+    <?php
+}

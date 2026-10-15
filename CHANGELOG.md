@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ---
 
+## [1.0.4] - 2026-10-15
+
+### Updated
+
+- [Visibilidad del formulario de registro](https://app.asana.com/1/355454733208534/project/1208748862540169/task/1217150155946123)
+
 ## [1.0.3] - 2026-10-15
 
 ### Added
