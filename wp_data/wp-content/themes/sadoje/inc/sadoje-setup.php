@@ -494,3 +494,29 @@ function sadoje_login_registration_link() {
     </p>
     <?php
 }
+
+/**
+ * Display only the actual unit price in the Cartify floating cart.
+ *
+ * Removes the minimum quantity-discount price displayed by
+ * YITH Dynamic Pricing and shows the price currently applied
+ * to the cart item.
+ */
+add_filter( 'woocommerce_cart_item_price', 'sadoje_sidecart_actual_price', 999, 3 );
+
+function sadoje_sidecart_actual_price( $price_html, $cart_item, $cart_item_key ) {
+
+    // Only modify the Cartify floating cart.
+    if ( ! doing_action( 'agni_ajax_sidecart_contents' ) ) {
+        return $price_html;
+    }
+
+    if ( empty( $cart_item['data'] ) ) {
+        return $price_html;
+    }
+
+    $product = $cart_item['data'];
+
+    // Use the price currently applied to this cart item.
+    return WC()->cart->get_product_price( $product );
+}

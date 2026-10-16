@@ -8,6 +8,16 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ---
 
+## [1.0.6] - 2026-10-16
+
+### Fixed
+- **[WooCommerce floating cart – Incorrect price display](https://app.asana.com/1/355454733208534/project/1208748862540169/task/1219576873156574)** 
+Fixed an issue where products with quantity-based discounts displayed two prices in the Cartify floating cart: the minimum available price and the actual price for the selected quantity.
+  - Added a custom `woocommerce_cart_item_price` filter to display only the actual unit price applied to the cart item.
+  - Restricted the override to the floating cart using `doing_action( 'agni_ajax_sidecart_contents' )`, leaving other WooCommerce price displays unaffected.
+  - Preserved WooCommerce's price formatting and tax display settings.
+  - Implemented the fix in the Sadoje child theme without modifying Cartify's parent theme.
+
 ## [1.0.5] - 2026-10-16
 
 ### Added
