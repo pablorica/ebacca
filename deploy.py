@@ -13,7 +13,7 @@ HOST = "DigitalOcean10DesignRoot"
 REMOTE = "/srv/docker/wordpress2/wp_data/wp-content/themes/sadoje"
 EXCLUDED_DIRS = {"node_modules", ".git", ".idea", ".vscode", "__pycache__", ".sass-cache"}
 EXCLUDED_FILES = {".DS_Store", ".env", "deploy.py", "package-lock.json", "package.json", ".gitignore"}
-EXCLUDED_SUFFIXES = {".pyc", ".log"}
+EXCLUDED_SUFFIXES = {".pyc", ".log", ".pot~"}
 
 
 def run(args, **kwargs):
