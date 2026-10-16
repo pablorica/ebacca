@@ -8,6 +8,21 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ---
 
+## [1.0.5] - 2026-10-16
+
+### Added
+- Added `deploy.py` to automate deployment of the Sadoje child theme to the production server via SSH/SCP.
+- Added automatic SCSS compilation before deployment using `npm run build`.
+- Added automatic backup of the existing production theme before uploading changes.
+- Added automatic file ownership and permission updates after deployment.
+- Added Git validation to prevent deployment when there are uncommitted changes, including a second check after compiling SCSS.
+- Added support for `--dry-run`, `--skip-build` and `--theme-path` options.
+- Added `DEPLOYMENT.md` with deployment instructions, requirements, available commands and recovery procedures.
+
+### Notes
+- Deployments only affect the Sadoje child theme, leaving the rest of the WordPress installation untouched.
+- Production does not require a Git repository; all Git checks are performed locally.
+
 ## [1.0.4] - 2026-10-15
 
 ### Updated

@@ -145,6 +145,9 @@ wp_data/wp-content/themes/*
 # track docs, if they exist
 !docs/
 
+#track deployment tool
+!deploy.py
+
 # Issues & bugs reports
 !Cartify_YWDPDGallery.md
 !mysql_issue.md
@@ -178,6 +181,11 @@ wp_data/wp-content/themes/*
 # Theme
 !wp_data/wp-content/themes/sadoje/
 
+# Track these development Files
+!wp_data/wp-content/themes/sadoje/package-lock.json
+!wp_data/wp-content/themes/sadoje/composer.lock
+!wp_data/wp-content/themes/sadoje/theme.json
+
 # Ignore dist folder of theme
 wp_data/wp-content/themes/sadoje/dist
 # Ignore development Files
@@ -189,9 +197,5 @@ wp_data/wp-content/themes/sadoje/.budfiles
 wp_data/wp-content/themes/sadoje/npm-debug.log
 wp_data/wp-content/themes/sadoje/yarn-error.log
 wp_data/wp-content/themes/sadoje/yarn.lock
-wp_data/wp-content/themes/sadoje/package-lock.json
-wp_data/wp-content/themes/sadoje/composer.lock
 #wp_data/wp-content/themes/sadoje/assets/css/style.css
 #wp_data/wp-content/themes/sadoje/assets/css/*.map
-#wp_data/wp-content/themes/sadoje/theme.json
-

@@ -1,7 +1,7 @@
 # Codigo Wordpress Site for eBacca
 Infrastructure as code (Docker & Wordpress) project for eBacca
 
-[![version](https://img.shields.io/badge/version-1.0.4-green.svg)](https://semver.org)
+[![version](https://img.shields.io/badge/version-1.0.5-green.svg)](https://semver.org)
 
 
 
@@ -116,6 +116,33 @@ The Gravity Forms registration form should also be checked when making changes t
 ## Translations
 
  - [TRANSLATIONS.md](docs/TRANSLATIONS.md)
+
+---
+
+## Deployment
+
+ - [DEPLOYMENT.md](docs/DEPLOYMENT.md)
+
+
+The guide covers:
+
+- Requirements: Python, npm, SSH and server permissions.
+- Deployment process: SCSS compilation, packaging, SCP upload, backups and permissions.
+- Commands: Normal deployment, dry run, skip build and custom theme paths.
+- Excluded files: Development dependencies and configuration files.
+- Backups and recovery: Where backups are stored and how to restore one.
+- Important precautions: Production translations, existing remote files and cache management.
+
+### Quick reference
+
+| Command                          | Purpose                         |
+| -------------------------------- | ------------------------------- |
+| `python3 deploy.py --dry-run`    | Preview files without uploading |
+| `python3 deploy.py`              | Build and deploy                |
+| `python3 deploy.py --skip-build` | Deploy without compiling SCSS   |
+
+
+The script does not delete obsolete files on production. It only overwrites matching files. This is safer for a simple deployment workflow, but worth remembering when removing PHP templates or other theme files.
 
 ---
 
