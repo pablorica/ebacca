@@ -220,19 +220,64 @@ En la columna `billing_nif` no debe haber ningún NULL ni ningún vacío.
 
 **6. Probar en local** con el tema nuevo: el formulario de Muestrario tiene que rellenarse con el CIF, y el NIF tiene que aparecer en *Mi cuenta → Direcciones → Facturación*.
 
-**7. Pasar a producción.** Hay dos opciones:
+**7. Pasar a producción: Ejecutar `migrar_nif.sql` directamente en producción** 
 
-- **Opción recomendada: ejecutar `migrar_nif.sql` directamente en producción** (por WP-CLI, SSH o phpMyAdmin), después de haberlo probado en local. No se pierde nada de lo que haya pasado en la tienda entre la descarga y la subida.
-- **Subir la base de datos local completa:** cualquier pedido, registro o cambio hecho en producción después de la descarga **se perdería**. Si eliges esta opción, pon la tienda en mantenimiento desde la descarga hasta la subida, y vuelve a cambiar las URLs (`search-replace` a la inversa) antes de exportar.
 
-**8. Subir el tema** (`sadoje-setup.php`) después de la migración, o a la vez.
+```bash
+# Subir el archivo a remoto
+cd ~/Dockers/ebacca/wp_data
+scp migrar_nif.sql DigitalOcean10DesignRoot:/srv/docker/wordpress2/wp_data/
+scp nif_comparativa.sql DigitalOcean10DesignRoot:/srv/docker/wordpress2/wp_data/
+```
+
+
+```bash
+# Ejecutar la migracion
+➜  ~ ssh DigitalOcean10DesignRoot
+cd  /srv/docker/wordpress2/wp_data/
+docker compose run --rm -T wpcli db query --skip-plugins --skip-themes --allow-root < nif_comparativa.sql > nif_comparativa_antes.tsv
+docker compose run --rm -T wpcli db query --skip-plugins --skip-themes --allow-root < migrar_nif.sql
+```
+
+Las dos consultas de verificación del final (A y B) deben devolver vacío. **Si la B devuelve filas**, son clientes nuevos con valores distintos en cada campo: hay que revisarlos a mano, como el 609, antes de seguir.
+
+
+```bash
+docker compose run --rm -T wpcli db query --skip-plugins --skip-themes --allow-root < nif_comparativa.sql > nif_comparativa_despues.tsv
+```
+
+Compara los archivos generados:
+
+ - **1. Cuántas filas han cambiado** (en local fueron 95):
+```bash
+diff nif_comparativa_antes.tsv nif_comparativa_despues.tsv | grep -c '^>'
+95
+```
+ - **2. Ver los cambios lado a lado:**
+```bash
+diff -y --suppress-common-lines -W 200 nif_comparativa_antes.tsv nif_comparativa_despues.tsv
+```
+ - **3. Comprobar que nadie se ha quedado sin `billing_nif`** (columna 4). No debe mostrar nada:
+```bash
+awk -F'\t' 'NR>1 && ($4=="NULL" || $4=="")' nif_comparativa_despues.tsv
+<empty>
+```
+
+**Al terminar, borra los TSV y los `.sql` del servidor.** Contienen NIFs y emails de clientes, y si están dentro de la carpeta pública de la web, cualquiera podría descargarlos con la URL:
+
+```bash
+rm nif_comparativa_*.tsv nif_comparativa.sql migrar_nif.sql
+```
+
+
+**8. Subir el tema** (`sadoje-setup.php`) después de la migración.
 
 ---
 
 ## 7. Pendiente
 
 **Antes o junto con la subida a producción:**
-- [ ] Aplicar `migrar_nif.sql` en producción (sección 6).
+- [*] Aplicar `migrar_nif.sql` en producción (sección 6).
 - [ ] Subir `sadoje-setup.php` actualizado.
 
 **Para cerrar el tema:**
