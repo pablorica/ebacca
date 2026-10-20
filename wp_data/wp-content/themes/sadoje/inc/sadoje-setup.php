@@ -252,82 +252,6 @@ function availability_filter_func($availability)
 }
 add_filter('woocommerce_get_availability', 'availability_filter_func');
 
-
-/** Create a new shortcode for the registration form: [wc_reg_form_ped]
-  * This is being used in the parent template in themes/cartify/woocommerce/myaccount/form-login.php l.10
-  *
-  * The 'wc_reg_form_ped' shortcode can be used to display the WooCommerce registration form on any page or post. 
-  * The function generates the HTML for the registration form, which is based on the default WooCommerce registration form template.
-  * 
-  * The flow is:
-  * 
-  *   User adds the [wc_reg_form_ped] shortcode to a page or post
-  *   When that page is rendered, WordPress processes the shortcode and calls the ped_separate_registration_form() function
-  *   The function generates the registration form HTML and returns it
-  *   The form is displayed on the page where the shortcode was placed
-  * 
-  * This allows us to have a separate registration form that can be placed anywhere on the site, independent of the default WooCommerce login/registration page.
-  */ 
-function ped_separate_registration_form() {
-   if ( is_admin() ) return;
-   if ( is_user_logged_in() ) return;
-   ob_start();
-   
-   // NOTE: THE FOLLOWING <FORM></FORM> IS COPIED FROM woocommerce\templates\myaccount\form-login.php
-   // IF WOOCOMMERCE RELEASES AN UPDATE TO THAT TEMPLATE, YOU MUST CHANGE THIS ACCORDINGLY
-    
-   ?>
- 
-      <form method="post" class="woocommerce-form woocommerce-form-register register" <?php do_action( 'woocommerce_register_form_tag' ); ?> >
- 
-         <?php do_action( 'woocommerce_register_form_start' ); ?>
- 
-         <?php if ( 'no' === get_option( 'woocommerce_registration_generate_username' ) ) : ?>
- 
-            <p class="woocommerce-form-row woocommerce-form-row--wide form-row form-row-wide">
-               <label for="reg_username"><?php esc_html_e( 'Username', 'woocommerce' ); ?>&nbsp;<span class="required">*</span></label>
-               <input type="text" class="woocommerce-Input woocommerce-Input--text input-text" name="username" id="reg_username" autocomplete="username" value="<?php echo ( ! empty( $_POST['username'] ) ) ? esc_attr( wp_unslash( $_POST['username'] ) ) : ''; ?>" /><?php // @codingStandardsIgnoreLine ?>
-            </p>
- 
-         <?php endif; ?>
- 
-         <p class="woocommerce-form-row woocommerce-form-row--wide form-row form-row-wide">
-            <label for="reg_email"><?php esc_html_e( 'Email address', 'woocommerce' ); ?>&nbsp;<span class="required">*</span></label>
-            <input type="email" class="woocommerce-Input woocommerce-Input--text input-text" name="email" id="reg_email" autocomplete="email" value="<?php echo ( ! empty( $_POST['email'] ) ) ? esc_attr( wp_unslash( $_POST['email'] ) ) : ''; ?>" /><?php // @codingStandardsIgnoreLine ?>
-         </p>
- 
-         <?php if ( 'no' === get_option( 'woocommerce_registration_generate_password' ) ) : ?>
- 
-            <p class="woocommerce-form-row woocommerce-form-row--wide form-row form-row-wide">
-               <label for="reg_password"><?php esc_html_e( 'Password', 'woocommerce' ); ?>&nbsp;<span class="required">*</span></label>
-               <input type="password" class="woocommerce-Input woocommerce-Input--text input-text" name="password" id="reg_password" autocomplete="new-password" />
-            </p>
- 
-         <?php else : ?>
- 
-            <p><?php esc_html_e( 'A password will be sent to your email address.', 'woocommerce' ); ?></p>
- 
-         <?php endif; ?>
- 
-         <?php do_action( 'woocommerce_register_form' ); ?>
- 
-         <p class="woocommerce-FormRow form-row">
-            <?php wp_nonce_field( 'woocommerce-register', 'woocommerce-register-nonce' ); ?>
-            <button type="submit" class="woocommerce-Button button" name="register" value="<?php esc_attr_e( 'Register', 'woocommerce' ); ?>"><?php esc_html_e( 'Register', 'woocommerce' ); ?></button>
-         </p>
- 
-         <?php do_action( 'woocommerce_register_form_end' ); ?>
- 
-      </form>
- 
-    
-   <?php
-     
-   return ob_get_clean();
-}
-add_shortcode( 'wc_reg_form_ped', 'ped_separate_registration_form' );
-
-
 /**
  * Fix Cartify infinite variation loop
  * 
@@ -410,7 +334,8 @@ add_filter( 'wpcf7_form_tag', function ( $tag ) {
           'your-email'        => $customer->get_billing_email() ?: $customer->get_email(),
           'your-phone'        => $customer->get_billing_phone(),
           'your-company'      => $customer->get_billing_company(),
-          'your-company-cif'  => get_user_meta( $user_id, 'afreg_additional_1249', true ),
+          //'your-company-cif'  => get_user_meta( $user_id, 'afreg_additional_1249', true ), DEPRECATED, old Addify plugin
+          'your-company-cif'  => get_user_meta( $user_id, 'billing_nif', true ),
 
           'billing-address1'  => $customer->get_billing_address_1(),
           'billing-address2'  => $customer->get_billing_address_2(),

@@ -8,9 +8,24 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ---
 
+## [1.0.8] - 2026-10-20
+
+## Unificación del CIF/NIF: Cambios en la plantilla
+
+### Changed
+- `inc/sadoje-setup.php`: el formulario CF7 "Muestrario" (ID 1869) rellena el campo `your-company-cif` con `billing_nif` en lugar de `afreg_additional_1249` (Custom User Registration, en proceso de eliminación).
+
+### Removed
+- `inc/sadoje-setup.php`: eliminado el shortcode `[wc_reg_form_ped]` (`ped_separate_registration_form()`). Era una copia del formulario de registro de WooCommerce y ya no se usaba: el registro se hace solo por Gravity Forms (`/registro/`) y el registro nativo de WooCommerce está desactivado.
+
+### Notes
+- Requiere haber aplicado antes `wp_data/migrar_nif.sql`. Si no, los clientes que solo tenían `afreg_additional_1249` verían el CIF vacío en el formulario de Muestrario.
+- `ebacca_sync_cif_meta()` se mantiene mientras Custom User Registration esté activo. Hay que eliminarla en el mismo despliegue en que se desactive el plugin.
+
+
 ## [1.0.7] - 2026-10-20
 
-## Unificación del CIF/NIF en `billing_nif`
+## Unificación del CIF/NIF: Base de datos
 
 ### Changed
 - Unificado el CIF/NIF de los clientes en el meta `billing_nif` (APG), que pasa a ser el único campo de referencia.
