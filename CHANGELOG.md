@@ -8,6 +8,28 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ---
 
+## [1.0.7] - 2026-10-20
+
+## Unificación del CIF/NIF en `billing_nif`
+
+### Changed
+- Unificado el CIF/NIF de los clientes en el meta `billing_nif` (APG), que pasa a ser el único campo de referencia.
+  - Copiado `afreg_additional_1249` (Custom User Registration) a `billing_nif` en los usuarios que lo tenían vacío o no lo tenían.
+  - Copiado `nifcifvat` (Ultimate Member, plugin ya desinstalado) a `billing_nif` en los usuarios antiguos que solo tenían ese meta.
+  - Prioridad en caso de duplicado: `billing_nif` existente > `afreg_additional_1249` > `nifcifvat`.
+
+### Fixed
+- Corregida una errata en el NIF-IVA del usuario 609 (dígito cambiado en el checkout; validado con el dígito de control holandés). No había pedidos afectados.
+
+### Removed
+- Página borrador 1378 "Registro old" enviada a la papelera (usaba el shortcode `[wc_reg_form_ped]`, eliminado del tema).
+
+### Notes
+- Script: `wp_data/migrar_nif.sql`. Es idempotente y termina con dos consultas de verificación, que deben devolver 0 filas.
+- No se han borrado los metas antiguos (`afreg_additional_1249`, `nifcifvat`, `_wc_billing/apg/nif`, `_wc_shipping/apg/nif`). Se mantienen como respaldo y se eliminarán tras un periodo de prueba.
+- Los pedidos no se modifican: conservan el `_billing_nif` que tenían en el momento de la compra.
+
+
 ## [1.0.6] - 2026-10-16
 
 ### Fixed

@@ -1,7 +1,7 @@
 # Codigo Wordpress Site for eBacca
 Infrastructure as code (Docker & Wordpress) project for eBacca
 
-[![version](https://img.shields.io/badge/version-1.0.6-green.svg)](https://semver.org)
+[![version](https://img.shields.io/badge/version-1.0.7-green.svg)](https://semver.org)
 
 
 
@@ -158,9 +158,11 @@ The script does not delete obsolete files on production. It only overwrites matc
 
 ## Bugs & Fixes
 
-* [WordPress / MySQL Incident Report](https://github.com/pablorica/ebacca/blob/main/mysql_issue.md)
+* [Unificación del CIF/NIF](docs/unificacion-cif-nif.md)
 
-* [Cartify + YWDPD Gallery Loop Bug](https://github.com/pablorica/ebacca/blob/main/Cartify_YWDPDGallery.md)
+* [WordPress / MySQL Incident Report](docs/mysql_issue.md)
+
+* [Cartify + YWDPD Gallery Loop Bug](docs/Cartify_YWDPDGallery.md)
 
 
 ## Acknowledgements

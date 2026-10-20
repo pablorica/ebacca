@@ -199,3 +199,7 @@ wp_data/wp-content/themes/sadoje/yarn-error.log
 wp_data/wp-content/themes/sadoje/yarn.lock
 #wp_data/wp-content/themes/sadoje/assets/css/style.css
 #wp_data/wp-content/themes/sadoje/assets/css/*.map
+
+## Temporary files
+!wp_data/migrar_nif.sql
+!wp_data/nif_comparativa.sql
