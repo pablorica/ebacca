@@ -8,6 +8,11 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ---
 
+## [1.0.10] – 2026-10-21
+
+### Removed
+- `inc/sadoje-setup.php`: desactivada `ebacca_sync_cif_meta()`. Tras desinstalar Custom User Registration (Addify), `billing_nif` es el único campo de CIF/NIF y ya no hace falta sincronizarlo con `afreg_additional_1249` ni con `_wc_billing/apg/nif`.
+
 ## [1.0.9] – 2026-10-21
 
 ### Added

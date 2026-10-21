@@ -372,9 +372,11 @@ add_filter( 'wpcf7_form_tag', function ( $tag ) {
 } );
 
 /**
- * Keep the duplicated CIF/NIF user metas in sync.
+ * DEPRECATED: Keep the duplicated CIF/NIF user metas in sync.
+ *
  */
-function ebacca_sync_cif_meta( $meta_id, $user_id, $meta_key, $meta_value ) {
+/*
+ function ebacca_sync_cif_meta( $meta_id, $user_id, $meta_key, $meta_value ) {
   static $syncing = false;
   static $winner  = array(); // first new value seen per user in this request
 
@@ -399,6 +401,7 @@ function ebacca_sync_cif_meta( $meta_id, $user_id, $meta_key, $meta_value ) {
 }
 add_action( 'updated_user_meta', 'ebacca_sync_cif_meta', 10, 4 );
 add_action( 'added_user_meta', 'ebacca_sync_cif_meta', 10, 4 );
+*/
 
 
 /**
