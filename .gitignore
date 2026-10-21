@@ -148,6 +148,9 @@ wp_data/wp-content/themes/*
 #track deployment tool
 !deploy.py
 
+#track nginx conf
+!nginx.conf.staging
+
 # Issues & bugs reports
 !Cartify_YWDPDGallery.md
 !mysql_issue.md

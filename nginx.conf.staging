@@ -1,0 +1,51 @@
+# Sadoje
+# /etc/nginx/sites-available/wordpress2.conf
+
+server {
+
+    server_name ebacca.com;  
+ 
+    root /srv/docker/wordpress2;
+
+    ## This should be in your http block and if it is, it's not needed here.
+    error_log '/var/log/nginx/sadoje2.log';
+
+    ## Downloading database files forbidden
+    location ~* \.(sql|tsv|bak)$ { deny all; }
+
+    ## Downloading import/export files forbidden
+    location ^~ /wp-content/uploads/wpallimport/ { deny all; }
+    location ^~ /wp-content/uploads/wpallexport/ { deny all; }
+    location ^~ /wp-content/uploads/gravity_forms/ { deny all; }
+    location ^~ /wp-content/uploads/woocommerce_uploads/ { deny all; }
+
+    location / {
+        proxy_pass http://127.0.0.1:8100;
+        proxy_http_version 1.1;
+
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    # Redirect /phpmyadmin (no trailing slash) to /phpmyadmin/
+    location = /phpmyadmin {
+        return 301 /phpmyadmin/;
+    }
+
+    # phpMyAdmin
+    location /phpmyadmin/ {
+	    auth_basic "Restricted Area";
+      auth_basic_user_file /srv/docker/wordpress2/.pma_pass;
+
+      proxy_pass http://127.0.0.1:8101/;
+      proxy_http_version 1.1;
+      proxy_set_header Host $host;
+      proxy_set_header X-Real-IP $remote_addr;
+      proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+      proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    client_max_body_size 256M;
+}
