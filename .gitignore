@@ -200,6 +200,10 @@ wp_data/wp-content/themes/sadoje/yarn.lock
 #wp_data/wp-content/themes/sadoje/assets/css/style.css
 #wp_data/wp-content/themes/sadoje/assets/css/*.map
 
+# Plugins
+!wp_data/wp-content/plugins/ebacca-iae-cleanup/
+
+
 ## Temporary files
 !wp_data/migrar_nif.sql
 !wp_data/nif_comparativa.sql

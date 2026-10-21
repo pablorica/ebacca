@@ -1,7 +1,7 @@
 # Codigo Wordpress Site for eBacca
 Infrastructure as code (Docker & Wordpress) project for eBacca
 
-[![version](https://img.shields.io/badge/version-1.0.8-green.svg)](https://semver.org)
+[![version](https://img.shields.io/badge/version-1.0.9-green.svg)](https://semver.org)
 
 
 
@@ -159,6 +159,8 @@ The script does not delete obsolete files on production. It only overwrites matc
 ## Bugs & Fixes
 
 * [Unificación del CIF/NIF](docs/unificacion-cif-nif.md)
+
+* [Eliminación de documentos IAE de clientes](docs/iae-proceso.md)
 
 * [WordPress / MySQL Incident Report](docs/mysql_issue.md)
 

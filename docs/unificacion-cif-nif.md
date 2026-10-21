@@ -278,7 +278,7 @@ rm nif_comparativa_*.tsv nif_comparativa.sql migrar_nif.sql
 
 **Antes o junto con la subida a producción:**
 - [*] Aplicar `migrar_nif.sql` en producción (sección 6).
-- [ ] Subir `sadoje-setup.php` actualizado.
+- [*] Subir `sadoje-setup.php` actualizado.
 
 **Para cerrar el tema:**
 - [ ] **ID 941**: confirmar que es un usuario de prueba y borrarlo:

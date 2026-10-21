@@ -8,6 +8,27 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ---
 
+## [1.0.9] – 2026-10-21
+
+### Added
+- `ebacca-iae-cleanup` plugin (v1.0.0): deletes the IAE file uploaded in the Gravity Forms registration form (form 1, field 10) as soon as the user is activated, and adds a note to the entry. Requires Gravity Forms and the User Registration add-on.
+- Local-only filter in `ebacca-iae-cleanup` that processes Gravity Forms feeds synchronously when `WP_ENVIRONMENT_TYPE` is `local` (Docker loopback requests fail inside the container).
+- One-off WP-CLI maintenance scripts used to purge stored IAE documents:
+  - `iae_limpieza.php`: clears the IAE field from Gravity Forms entries.
+  - `iae_huerfanos.php`: deletes files under `uploads/gravity_forms/1-*/` no longer referenced by any entry.
+
+### Changed
+- Customer CIF/NIF is now read from `billing_nif` across the theme (account panel and Muestrario form).
+- `WP_ENVIRONMENT_TYPE` now defaults to `production`; local is set explicitly via `APP_ENV=local`.
+- Docker: `wpcli` service runs as UID 33 (`www-data` in the Debian WordPress image) and mounts `uploads.ini`.
+
+### Removed
+- Custom User Registration Fields for WooCommerce (Addify, `user-registration-plugin-for-woocommerce`).
+- All stored IAE documents from Gravity Forms (174), Addify (96) and Ultimate Member (17), plus their user meta (`afreg_additional_1293`, `iae`, `iae_metadata`).
+
+### Security
+- Customer tax documents (IAE) are no longer kept on the server after user activation.
+
 ## [1.0.8] - 2026-10-20
 
 ## Unificación del CIF/NIF: Cambios en la plantilla

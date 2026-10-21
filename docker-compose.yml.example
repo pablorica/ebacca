@@ -1,72 +1,90 @@
+# docker-compose.yml
 services:
-  node:
-    image: node:20-alpine
-    working_dir: /app
-    volumes:
-      - ./wp_data/wp-content/themes/sadoje:/app
   db:
     image: mysql:8.0
-    container_name: ${MYSQL_CONTAINER} 
-    restart: always
+    command: --default-authentication-plugin=mysql_native_password
+    restart: unless-stopped
     environment:
-      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
       MYSQL_DATABASE: ${MYSQL_DATABASE}
       MYSQL_USER: ${MYSQL_USER}
       MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
     volumes:
       - db_data:/var/lib/mysql
 
   wordpress:
     image: wordpress:latest
-    container_name: ${WORDPRESS_CONTAINER}
     depends_on:
       - db
-    # WordPress app, only exposed on localhost (Nginx will proxy)
-    ports:
-      - "127.0.0.1:${WORDPRESS_PORT}:80"
-    restart: always
+    # Ports are managed by Caddy
+    # ports:
+    #  - "${WORDPRESS_SSL_PORT}:80"
     environment:
       WORDPRESS_DB_HOST: db:3306
       WORDPRESS_DB_USER: ${MYSQL_USER}
       WORDPRESS_DB_PASSWORD: ${MYSQL_PASSWORD}
       WORDPRESS_DB_NAME: ${MYSQL_DATABASE}
+      WORDPRESS_SSL_PORT: ${WORDPRESS_SSL_PORT}
+      WP_HOME: ${WORDPRESS_HOME}:${WORDPRESS_SSL_PORT}
+      WP_SITEURL: ${WORDPRESS_HOME}:${WORDPRESS_SSL_PORT}
+      APP_ENV: ${APP_ENV}
     volumes:
       - ./wp_data:/var/www/html
-      - ./uploads.ini:/usr/local/etc/php/conf.d/uploads.ini
+      - ./wp-config.php:/var/www/html/wp-config.php:ro   # <— Custom wp-config.php
       - ./logs:/var/www/html/logs
-
-  wpcli:
-    image: wordpress:cli
-    container_name: ${WPCLI_CONTAINER} 
-    depends_on:
-      - db
-      - wordpress
-    # use same files as the WordPress container
-    volumes:
-      - ./wp_data:/var/www/html
-    working_dir: /var/www/html
-    environment:
-      WORDPRESS_DB_HOST: db:3306
-      WORDPRESS_DB_USER: ${MYSQL_USER}
-      WORDPRESS_DB_PASSWORD: ${MYSQL_PASSWORD}
-      WORDPRESS_DB_NAME: ${MYSQL_DATABASE}
-    entrypoint: ["wp"]                  # so `docker compose run wpcli <cmd>` runs `wp <cmd>`
+      - ./backups:/var/www/html/backups
+      - ./uploads.ini:/usr/local/etc/php/conf.d/uploads.ini
+    restart: unless-stopped
 
   phpmyadmin:
-    image: phpmyadmin/phpmyadmin:latest
-    container_name: ${PHPMYADMIN_CONTAINER}  
+    image: phpmyadmin:latest
     depends_on:
       - db
-    restart: always
+    # Ports are managed by Caddy
+    # ports:
+    #   - "${PHPMYADMIN_PORT}:80"
     environment:
       PMA_HOST: db
-      #PMA_USER: root               # Force to show the login screen
-      #PMA_PASSWORD: ${MYSQL_ROOT_PASSWORD}
-      # optional:
-      UPLOAD_LIMIT: 64M
-    # expose only locally; Nginx will proxy
+      PMA_USER: root
+      PMA_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on:
+      - wordpress
+      - phpmyadmin
     ports:
-      - "127.0.0.1:${PHPMYADMIN_PORT}:80"
+      # - "80:80"
+      # - "443:443"
+      # - "${WORDPRESS_PORT}:${WORDPRESS_PORT}"   # optional HTTP listener for redirect
+      - "${WORDPRESS_SSL_PORT}:${WORDPRESS_SSL_PORT}"   # HTTPS on custom port
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./certs:/etc/caddy/certs:ro
+
+  wpcli:
+    image: wordpress:cli                # official image with WP-CLI
+    depends_on: [db, wordpress]
+    working_dir: /var/www/html
+    user: "33:33"                       # 33:33 = www-data (avoid root-owned files)
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_USER: ${MYSQL_USER}
+      WORDPRESS_DB_PASSWORD: ${MYSQL_PASSWORD}
+      WORDPRESS_DB_NAME: ${MYSQL_DATABASE}
+      WORDPRESS_SSL_PORT: ${WORDPRESS_SSL_PORT}
+      WP_HOME: ${WORDPRESS_HOME}:${WORDPRESS_SSL_PORT}
+      WP_SITEURL: ${WORDPRESS_HOME}:${WORDPRESS_SSL_PORT}
+      APP_ENV: ${APP_ENV}
+    volumes:
+      - ./wp_data:/var/www/html
+      - ./wp-config.php:/var/www/html/wp-config.php:ro   # <— Custom wp-config.php
+      - ./backups:/var/www/html/backups
+      - ./uploads.ini:/usr/local/etc/php/conf.d/uploads.ini
+    entrypoint: ["wp"]                  # so `docker compose run wpcli <cmd>` runs `wp <cmd>`
+
 
 volumes:
   db_data:
