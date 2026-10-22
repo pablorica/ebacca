@@ -8,6 +8,14 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ---
 
+## [1.0.11] – 2026-10-21
+
+### Update
+
+ - **PHP Vulnerabilities - October 2026** CVE-2026-109618 and CVE-2026-109619
+     - Pin WordPress PHP 8.3 and document CVE patch deployment
+  
+
 ## [1.0.10] – 2026-10-21
 
 ### Removed

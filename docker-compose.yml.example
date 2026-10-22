@@ -13,7 +13,7 @@ services:
       - db_data:/var/lib/mysql
 
   wordpress:
-    image: wordpress:latest
+    image: wordpress:php8.3-apache
     depends_on:
       - db
     # Ports are managed by Caddy
@@ -65,7 +65,7 @@ services:
       - ./certs:/etc/caddy/certs:ro
 
   wpcli:
-    image: wordpress:cli                # official image with WP-CLI
+    image: wordpress:cli-php8.3              # official image with WP-CLI
     depends_on: [db, wordpress]
     working_dir: /var/www/html
     user: "33:33"                       # 33:33 = www-data (avoid root-owned files)

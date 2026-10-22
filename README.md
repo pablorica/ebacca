@@ -158,6 +158,8 @@ The script does not delete obsolete files on production. It only overwrites matc
 
 ## Bugs & Fixes
 
+* [PHP Vulnerabilities - October 2026](docs/PHP_SECURITY_UPDATE.md)
+
 * [Unificación del CIF/NIF](docs/unificacion-cif-nif.md)
 
 * [Eliminación de documentos IAE de clientes](docs/iae-proceso.md)
