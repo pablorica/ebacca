@@ -205,7 +205,7 @@ wp_data/wp-content/themes/sadoje/yarn.lock
 
 # Plugins
 !wp_data/wp-content/plugins/ebacca-iae-cleanup/
-
+!wp_data/wp-content/plugins/ebacca-address-codes/
 
 ## Temporary files
 !wp_data/migrar_nif.sql

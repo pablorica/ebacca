@@ -45,6 +45,7 @@ Do not change the database image, ports, environment variables, bind mounts or n
 
 Run from the directory containing `docker-compose.yml`.
 
+
 ### 1. Check configuration and existing runtime
 
 ```bash
@@ -69,6 +70,7 @@ Confirm a recent, restorable backup of:
 - `docker-compose.yml`, `.env`, `uploads.ini` and relevant deployment configuration.
 
 Consider a DigitalOcean Droplet snapshot as an additional recovery measure. A snapshot is not a substitute for a tested database backup.
+
 
 ### 3. Pull and verify the WordPress image
 
@@ -124,6 +126,71 @@ docker compose run --rm wpcli --info
 ```
 
 Because the service sets `entrypoint: ["wp"]`, do **not** use `docker compose run wpcli php -v` to check PHP; that would pass `php -v` to WP-CLI rather than invoking the PHP binary.
+
+
+
+
+## Complete sequence
+
+
+Once the `.yaml` file is updated and there is a backup of the database:
+
+1\. Pull both images:
+
+```bash
+docker compose pull wordpress wpcli
+```
+
+2\. Check the PHP version in the WP-CLI image:
+
+```bash
+docker compose run --rm --no-deps --entrypoint php wpcli -v
+```
+
+Make sure it reports PHP 8.3.36 or later.
+
+3\. Recreate only WordPress:
+
+After confirming your backups:
+
+```bash
+docker compose up -d --no-deps wordpress
+```
+
+Compose will detect the image change and recreate the container. You don't actually need `--force-recreate` in this case.
+
+4\. Verify WordPress:
+
+```bash
+docker compose exec wordpress php -v
+docker compose logs --tail=100 wordpress
+```
+
+5\. Verify WP-CLI:
+
+```bash
+docker compose run --rm wpcli --info
+```
+
+This creates a temporary WP-CLI container using the updated image.
+
+### One final consideration
+
+Because Ebacca uses a bind mount:
+
+```bash
+volumes:
+  - ./wp_data:/var/www/html
+```
+
+Your WordPress files and plugins won't be deleted when recreating the container.
+
+But your database is especially important: take a backup first, since this is a live WooCommerce shop.
+
+Once PHP 8.3.36 is confirmed in the running WordPress container and you've tested the main WooCommerce functionality, the security update is complete for that container.
+
+
+
 
 ## Temporary mitigation if a patched image is unavailable
 

@@ -8,6 +8,19 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ---
 
+## [1.0.12] – 2026-10-30
+
+### Fixed
+- Customer country and province from the Gravity Forms registration are now saved as WooCommerce codes (`ES`, `SG`) instead of names ("España", "Segovia"). Previously the country showed empty in the customer profile and the checkout replaced the province with a different one, so first orders could have a wrong billing address.
+
+### Added: new plugin `Ebacca – Address codes`
+- `ebacca-address-codes` plugin: on user activation (`gform_user_registered`), converts `billing_country` and `billing_state` to WooCommerce codes. Matches by code, name (case-, accent- and punctuation-insensitive) and aliases for old or bilingual Spanish province names; for Spain, falls back to the postcode prefix.
+- `README.md` for the plugin: background, how it works, test commands and deployment steps.
+- One-off WP-CLI script `direcciones_migrar.php` to normalize country/state for existing customers (billing and shipping). Dry run by default; `apply` writes the changes.
+
+### Changed
+- Existing customers' `billing_*` / `shipping_*` country and state values converted to WooCommerce codes (826 users scanned; 9 unresolved cases fixed manually, see plugin README).
+
 ## [1.0.11] – 2026-10-21
 
 ### Update
